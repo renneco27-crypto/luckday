@@ -1837,3 +1837,271 @@ a, button {
   }
 }
 
+/* ==========================================================================
+   PORTRAIT MOBILE: Retain Desktop Landscape Arrangement Centered in Viewport
+   (Matching background color seamlessly fills top & bottom of each panel)
+   ========================================================================== */
+@media (max-width: 768px) and (orientation: portrait) {
+  /* Hero: keep navbar pinned at top, center the landscape hero stage in the middle */
+  .hero {
+    min-block-size: 100svh;
+    block-size: auto;
+    max-block-size: none;
+    background: #000000;
+    justify-content: center;
+    padding-block: 56px 24px;
+  }
+
+  .hero .site-nav {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+
+  .hero__body {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 10;
+    max-block-size: 72svh;
+    inline-size: 100%;
+    padding-block-start: 6px;
+    justify-content: space-between;
+  }
+
+  .hero__eyebrow {
+    font-size: clamp(12px, 3.1vw, 18px);
+    margin-inline-start: -3.2em;
+    margin-block-end: -2px;
+  }
+
+  .hero__wordmark-group {
+    margin-block-start: -12%;
+  }
+
+  .hero__wordmark {
+    font-size: clamp(54px, 19.5vw, 118px);
+  }
+
+  .hero__sun {
+    block-size: clamp(100px, 30vw, 185px);
+    margin-block-start: -6%;
+  }
+
+  .hero__horse-wrap {
+    margin-block-start: 14%;
+  }
+
+  .hero__horse-layer {
+    block-size: clamp(92px, 26vw, 165px);
+  }
+
+  .hero__hills-svg {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: auto;
+    inset-block-start: 56%;
+    block-size: clamp(95px, 27vw, 175px);
+  }
+
+  .hero__cloud-art--left {
+    inset-block-end: auto;
+    inset-block-start: 49%;
+    inline-size: 26vw;
+  }
+
+  .hero__cloud-art--right {
+    inset-block-end: auto;
+    inset-block-start: 48%;
+    inline-size: 25vw;
+  }
+
+  /* Keep exact desktop 3-column bottom bar: Caption | Dial | Did you check it? */
+  .hero__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(112px, 34vw) minmax(0, 1fr);
+    align-items: end;
+    gap: 6px;
+  }
+
+  .hero__caption {
+    order: 0;
+    align-items: flex-start;
+    text-align: start;
+    padding-block-end: 6px;
+  }
+
+  .hero__caption p {
+    font-size: clamp(8.5px, 2.2vw, 11.5px);
+    line-height: 1.25;
+  }
+
+  .hero__dash {
+    inline-size: 22px;
+    block-size: 2px;
+    margin-block-start: 3px;
+  }
+
+  .hero__dial-wrap {
+    order: 0;
+  }
+
+  .hero__dial-viewport {
+    inline-size: clamp(110px, 33vw, 195px);
+    block-size: clamp(55px, 16.5vw, 98px);
+  }
+
+  .hero__dial-wheel {
+    inline-size: clamp(106px, 32vw, 188px);
+    block-size: clamp(106px, 32vw, 188px);
+    margin-inline-start: calc(clamp(106px, 32vw, 188px) / -2);
+  }
+
+  .hero__dial-center-label {
+    font-size: 7px;
+    inset-block-end: 4px;
+  }
+
+  .hero__cta-col {
+    order: 0;
+    align-items: flex-end;
+    text-align: end;
+    padding-block-end: 6px;
+    gap: 4px;
+  }
+
+  .hero__didyou {
+    font-size: clamp(15px, 4.2vw, 24px);
+  }
+
+  .hero .btn-rect {
+    padding: 6px 10px;
+    font-size: clamp(8.5px, 2.2vw, 11px);
+    gap: 4px;
+  }
+
+  .hero .btn-rect svg {
+    inline-size: 10px;
+    block-size: 10px;
+  }
+
+  /* Panel 2 (Why a horse?): keep side-by-side desktop 2-column landscape centered vertically */
+  .why-black-reveal {
+    justify-content: center;
+    padding-block: 24px;
+    background: var(--bg-why);
+  }
+
+  .why-grid {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: stretch;
+  }
+
+  .why-copy {
+    padding: 16px 10px 16px 16px;
+    gap: 8px;
+  }
+
+  .why-title {
+    font-size: clamp(28px, 8.2vw, 48px);
+  }
+
+  .why-subtitle {
+    font-size: clamp(12px, 3.3vw, 19px);
+  }
+
+  .why-body {
+    font-size: clamp(9.5px, 2.4vw, 12.5px);
+    line-height: 1.38;
+  }
+
+  .why-copy .btn-rect {
+    padding: 7px 12px;
+    font-size: clamp(9.5px, 2.4vw, 12px);
+    margin-block-start: 4px;
+  }
+
+  .why-art-col {
+    min-block-size: clamp(190px, 52vw, 310px);
+    padding-inline: 0;
+  }
+
+  .why-slant-sun {
+    inline-size: clamp(96px, 28vw, 170px);
+  }
+
+  .why-slant-rider-layer {
+    inline-size: clamp(118px, 34vw, 200px);
+  }
+
+  .why-cloud--topleft {
+    inline-size: 26vw;
+  }
+
+  .why-cloud--right {
+    inline-size: 16vw;
+  }
+
+  .why-cloud--bottom {
+    inline-size: 24vw;
+  }
+
+  .timeline-band {
+    padding: 18px 16px 10px;
+  }
+
+  .tl-dot {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .timeline-track::before {
+    inset-block-start: 9px;
+  }
+
+  .tl-date {
+    font-size: clamp(10px, 2.6vw, 13px);
+  }
+
+  .tl-sub {
+    font-size: clamp(8.5px, 2.2vw, 11px);
+  }
+
+  /* Panel 3 (Check your date): center lanterns + heading + controls inside #000 viewport */
+  .checker-section {
+    min-block-size: 100svh;
+    background: #000000;
+    justify-content: center;
+    padding-block: 24px;
+  }
+
+  .checker-content {
+    margin-block-start: clamp(-95px, -18vw, -55px);
+  }
+
+  /* Panel 4 (Feng shui & Clash): keep desktop-like balance centered cleanly */
+  .feng-top-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 0.65fr);
+    gap: 8px;
+  }
+
+  .feng-info {
+    grid-column: auto;
+  }
+
+  .clash-grid {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .clash-left-body {
+    grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .clash-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
