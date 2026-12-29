@@ -78,7 +78,10 @@
           <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
         </div>
         <div class="hero__horse-wrap">
-          <img id="hero-horse-img" class="hero__horse" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high">
+          <img class="hero__horse-layer is-active" data-hero-animal="HORSE" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high" decoding="async">
+          <img class="hero__horse-layer" data-hero-animal="GOAT" src="./assets_clean/anim_goat.webp" alt="Animated lacquer goat with crimson rider" decoding="async">
+          <img class="hero__horse-layer" data-hero-animal="DOG" src="./assets_clean/anim_dog.webp" alt="Animated lacquer dog with crimson rider" decoding="async">
+          <img class="hero__horse-layer" data-hero-animal="RAT" src="./assets_clean/anim_rat.webp" alt="Animated lacquer rat with crimson rider" decoding="async">
         </div>
       </div>
 
@@ -123,6 +126,7 @@
        SECTION 2: WHY A HORSE?
        ================================================================== -->
   <section id="why-horse" class="why-section" aria-label="Why a horse?">
+    <div id="why-dial-tint" class="why-dial-tint" aria-hidden="true"></div>
     <div class="why-grid">
       <div class="why-copy reveal-on-scroll">
         <h2 id="why-title" class="why-title">WHY A<br>HORSE?</h2>
@@ -139,9 +143,15 @@
       </div>
 
       <div class="why-art-col">
+        <img class="why-cloud why-cloud--topleft" src="./assets_clean/p2_cloud_topleft.png" alt="" aria-hidden="true">
         <div id="why-slant-stage" class="why-slant-stage">
           <div class="why-slant-sun" aria-hidden="true"></div>
-          <img id="why-horse-anim" class="why-slant-rider" src="./assets_clean/anim_horse.webp" alt="Animated zodiac rider over golden sun">
+          <img class="why-slant-rider-layer is-active" data-why-animal="HORSE" src="./assets_clean/anim_horse.webp" alt="Animated Fire Horse rider over golden sun" decoding="async">
+          <img class="why-slant-rider-layer" data-why-animal="GOAT" src="./assets_clean/anim_goat.webp" alt="Animated Fire Goat rider over golden sun" decoding="async">
+          <img class="why-slant-rider-layer" data-why-animal="DOG" src="./assets_clean/anim_dog.webp" alt="Animated Earth Dog rider over golden sun" decoding="async">
+          <img class="why-slant-rider-layer" data-why-animal="RAT" src="./assets_clean/anim_rat.webp" alt="Animated Metal Rat rider over golden sun" decoding="async">
+          <img class="why-cloud why-cloud--right" src="./assets_clean/p2_cloud_right.png" alt="" aria-hidden="true">
+          <img class="why-cloud why-cloud--bottom" src="./assets_clean/p2_cloud_bottom.png" alt="" aria-hidden="true">
         </div>
       </div>
     </div>
@@ -172,40 +182,43 @@
   <section id="checker" class="checker-section" aria-label="Check your date">
     <div class="wrap">
       <div class="lantern-row">
-        <div class="lantern-item" data-lantern="you" title="Swipe to sway lantern">
+        <div class="lantern-item" data-lantern="you" title="Drag to sway lantern">
           <div class="lantern-rig">
             <div class="lantern-body-wrap">
-              <img class="lantern-body-img" src="./assets_clean/p3_lantern_left_body.png" alt="Red silk lantern with gold Horse inlay" draggable="false">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_blank_body.png" alt="Blank red silk lantern for your animal" draggable="false">
+              <img id="icon-you" class="lantern-gold-icon" src="./assets_clean/icons/icon_horse.png" alt="Horse gold lantern icon" draggable="false">
               <div id="emblem-you" class="lantern-emblem" aria-hidden="true">
                 <span class="lantern-emblem__hanzi">馬</span>
                 <span class="lantern-emblem__name">HORSE</span>
               </div>
             </div>
-            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_left_tail.png" width="320" height="260" aria-hidden="true"></canvas>
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_left_tail.png" width="320" height="240" aria-hidden="true"></canvas>
           </div>
         </div>
-        <div class="lantern-item" data-lantern="partner" title="Swipe to sway lantern">
+        <div class="lantern-item" data-lantern="partner" title="Drag to sway lantern">
           <div class="lantern-rig">
             <div class="lantern-body-wrap">
-              <img class="lantern-body-img" src="./assets_clean/p3_lantern_center_body.png" alt="Red silk lantern with gold Dog inlay" draggable="false">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_blank_body.png" alt="Blank red silk lantern for partner animal" draggable="false">
+              <img id="icon-partner" class="lantern-gold-icon" src="./assets_clean/icons/icon_dog.png" alt="Dog gold lantern icon" draggable="false">
               <div id="emblem-partner" class="lantern-emblem" aria-hidden="true">
                 <span class="lantern-emblem__hanzi">狗</span>
                 <span class="lantern-emblem__name">DOG</span>
               </div>
             </div>
-            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_center_tail.png" width="320" height="260" aria-hidden="true"></canvas>
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_center_tail.png" width="320" height="240" aria-hidden="true"></canvas>
           </div>
         </div>
-        <div class="lantern-item" data-lantern="date" title="Swipe to sway lantern">
+        <div class="lantern-item" data-lantern="date" title="Drag to sway lantern">
           <div class="lantern-rig">
             <div class="lantern-body-wrap">
-              <img class="lantern-body-img" src="./assets_clean/p3_lantern_right_body.png" alt="Red silk lantern with gold Crescent Moon inlay" draggable="false">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_blank_body.png" alt="Blank red silk lantern for date verdict" draggable="false">
+              <img id="icon-date" class="lantern-gold-icon" src="./assets_clean/icons/icon_moon.png" alt="Date gold lantern icon" draggable="false">
               <div id="emblem-date" class="lantern-emblem" aria-hidden="true">
                 <span class="lantern-emblem__hanzi">月</span>
                 <span class="lantern-emblem__name">FEB 14</span>
               </div>
             </div>
-            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_right_tail.png" width="320" height="260" aria-hidden="true"></canvas>
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_right_tail.png" width="320" height="240" aria-hidden="true"></canvas>
           </div>
         </div>
       </div>
@@ -511,8 +524,8 @@
       let activeAnimalKey = "HORSE";
 
       const wordmarkEl = document.getElementById("hero-wordmark");
-      const heroHorse = document.getElementById("hero-horse-img");
-      const whyHorseAnim = document.getElementById("why-horse-anim");
+      const heroAnimalLayers = Array.from(document.querySelectorAll("[data-hero-animal]"));
+      const whyAnimalLayers = Array.from(document.querySelectorAll("[data-why-animal]"));
       const heroCaption = document.getElementById("hero-caption-text");
       const dialViewport = document.getElementById("hero-dial-viewport");
       const dialWheel = document.getElementById("hero-dial-wheel");
@@ -525,7 +538,6 @@
       const tlSub0 = document.getElementById("tl-sub-0");
       const tlDate2 = document.getElementById("tl-date-2");
       const tlSub2 = document.getElementById("tl-sub-2");
-      let swapTimer = null;
 
       function renderWordmark(word) {
         if (!wordmarkEl) return;
@@ -611,18 +623,13 @@
           if (heroCaption) heroCaption.innerHTML = p.heroCaption;
           renderWordmark(p.animal);
 
-          // Cancel any in-flight swap timer so the video ALWAYS matches the active wordmark!
-          if (swapTimer) clearTimeout(swapTimer);
-          if (heroHorse) heroHorse.classList.add("is-swapping");
-          swapTimer = setTimeout(() => {
-            if (heroHorse) {
-              heroHorse.src = p.animSrc;
-              heroHorse.classList.remove("is-swapping");
-            }
-            if (whyHorseAnim) {
-              whyHorseAnim.src = p.animSrc;
-            }
-          }, 110);
+          // 0ms instant switch across preloaded in-memory video layers (Hero + Panel 2)
+          heroAnimalLayers.forEach((img) => {
+            img.classList.toggle("is-active", img.dataset.heroAnimal === nextAnimal);
+          });
+          whyAnimalLayers.forEach((img) => {
+            img.classList.toggle("is-active", img.dataset.whyAnimal === nextAnimal);
+          });
 
           if (whyTitle) whyTitle.innerHTML = p.whyTitle;
           if (whySubtitle) whySubtitle.textContent = p.whySubtitle;
@@ -888,35 +895,62 @@
       requestAnimationFrame(tickLanterns);
 
       /* ======================================================================
-         4. CHECKER LOGIC + DYNAMIC LANTERN ICON SWAPS + VERDICT STAMP
+         4. CHECKER LOGIC + BLANK LANTERN 10%-CONTOURED GOLD ICON SWAPS
          ====================================================================== */
+      const goldIconMap = {
+        Horse: "./assets_clean/icons/icon_horse.png",
+        Dog: "./assets_clean/icons/icon_dog.png",
+        Rat: "./assets_clean/icons/icon_rat.png",
+        Goat: "./assets_clean/icons/icon_goat.png",
+        Snake: "./assets_clean/icons/icon_snake.png",
+        Dragon: "./assets_clean/icons/icon_dragon.png",
+        Moon: "./assets_clean/icons/icon_moon.png",
+        CLASH: "./assets_clean/icons/icon_clash.png",
+        CLEAR: "./assets_clean/icons/icon_clear.png"
+      };
+      // Preload all gold lantern icons into memory too
+      Object.values(goldIconMap).forEach((src) => { const i = new Image(); i.src = src; });
+
       const btn = document.getElementById("checker-submit-btn");
       const out = document.getElementById("checker-result");
       const selYou = document.getElementById("sel-you");
       const selPartner = document.getElementById("sel-partner");
       const selDate = document.getElementById("sel-date");
+      const iconYou = document.getElementById("icon-you");
+      const iconPartner = document.getElementById("icon-partner");
+      const iconDate = document.getElementById("icon-date");
       const embYou = document.getElementById("emblem-you");
       const embPartner = document.getElementById("emblem-partner");
       const embDate = document.getElementById("emblem-date");
 
-      function updateLanternBadge(el, animal, isDefault) {
-        if (!el) return;
-        const hz = el.querySelector(".lantern-emblem__hanzi");
-        const nm = el.querySelector(".lantern-emblem__name");
-        if (hz) hz.textContent = hanziMap[animal] || "吉";
-        if (nm) nm.textContent = animal.toUpperCase();
-        el.classList.toggle("is-active", !isDefault);
+      function setLanternIcon(iconImg, badgeEl, key) {
+        if (goldIconMap[key]) {
+          if (iconImg) {
+            iconImg.src = goldIconMap[key];
+            iconImg.classList.remove("is-hidden");
+          }
+          if (badgeEl) badgeEl.classList.remove("is-active");
+        } else {
+          if (iconImg) iconImg.classList.add("is-hidden");
+          if (badgeEl) {
+            const hz = badgeEl.querySelector(".lantern-emblem__hanzi");
+            const nm = badgeEl.querySelector(".lantern-emblem__name");
+            if (hz) hz.textContent = hanziMap[key] || "吉";
+            if (nm) nm.textContent = key.toUpperCase();
+            badgeEl.classList.add("is-active");
+          }
+        }
       }
 
       if (selYou) {
         selYou.addEventListener("change", () => {
-          updateLanternBadge(embYou, selYou.value, selYou.value === "Horse");
+          setLanternIcon(iconYou, embYou, selYou.value);
           nudgeLantern(0, 0.022);
         });
       }
       if (selPartner) {
         selPartner.addEventListener("change", () => {
-          updateLanternBadge(embPartner, selPartner.value, selPartner.value === "Dog");
+          setLanternIcon(iconPartner, embPartner, selPartner.value);
           nudgeLantern(1, -0.022);
         });
       }
@@ -926,7 +960,7 @@
           const d = new Date(raw + "T00:00:00Z");
           const dayIdx = Math.abs(Math.floor(d.getTime() / 86400000) + 6) % 12;
           const dayAnimal = animals[dayIdx];
-          updateLanternBadge(embDate, dayAnimal, false);
+          setLanternIcon(iconDate, embDate, dayAnimal);
           nudgeLantern(2, 0.022);
         });
       }
@@ -944,17 +978,19 @@
 
           nudgeLantern(0, 0.018);
           nudgeLantern(1, -0.02);
-          nudgeLantern(2, 0.018);
+          nudgeLantern(2, 0.025);
 
           out.classList.remove("is-stamp");
           void out.offsetWidth;
           out.classList.add("is-visible", "is-stamp");
 
           if (clashYou || clashPartner) {
+            setLanternIcon(iconDate, embDate, "CLASH");
             out.classList.add("is-clash");
             const who = clashYou && clashPartner ? "both animals" : (clashYou ? you : partner);
             out.textContent = `CLASH · ${raw} carries the ${dayAnimal} branch — opposite clash with ${who}. Consider choosing an adjacent clear day.`;
           } else {
+            setLanternIcon(iconDate, embDate, "CLEAR");
             out.classList.remove("is-clash");
             out.textContent = `CLEAR · ${raw} carries the ${dayAnimal} branch — clear of clashes for ${you} & ${partner}. A harmonious day for milestones.`;
           }
@@ -963,39 +999,54 @@
 
       /* ======================================================================
          5. SCROLL-DRIVEN MORPHS:
-            - Dial inverts downward & spreads evenly into Panel 2's slanted white plane
-            - Panel 4 ("What is feng shui?") glides in right-to-left on scroll
+            - Panel 2: Upside-down dial semicircle turns black & spreads to bottom-left/right corners
+            - Panel 4: Pure black bg, slides right-to-left ONLY on scroll (Clash delayed 240ms)
             - Compass rotates smoothly on scroll
          ====================================================================== */
       const compassImg = document.querySelector(".feng-compass-img");
-      const whySlantStage = document.getElementById("why-slant-stage");
-      const fengTopSection = document.getElementById("feng-shui");
+      const whySection = document.getElementById("why-horse");
+      const whyDialTint = document.getElementById("why-dial-tint");
+      const fengWrapper = document.querySelector(".feng-wrapper");
+
+      // Trigger Feng Shui + delayed Clash right-to-left slide ONLY once scrolled onto screen
+      if (fengWrapper && "IntersectionObserver" in window) {
+        const fengObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              fengWrapper.classList.add("is-slid-in");
+              fengObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.18 });
+        fengObs.observe(fengWrapper);
+      } else if (fengWrapper) {
+        fengWrapper.classList.add("is-slid-in");
+      }
 
       let scrollTicking = false;
       function updateScrollEffects() {
         const vh = window.innerHeight || 800;
 
-        // A) Dial -> Panel 2 slanted white plane: spreads evenly from top-center dial into full slant
-        if (whySlantStage) {
-          const r = whySlantStage.getBoundingClientRect();
-          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.65)));
-          const leftTop = (42 - 20 * p).toFixed(1);
-          const rightTop = (58 + 42 * p).toFixed(1);
-          const leftBot = (42 - 40 * p).toFixed(1);
-          const rightBot = (58 + 42 * p).toFixed(1);
-          whySlantStage.style.clipPath = `polygon(${leftTop}% 0%, ${rightTop}% 0%, ${rightBot}% 100%, ${leftBot}% 100%)`;
+        // A) Panel 2: Upside-down dial semicircle -> turns black -> spreads to bottom-left & bottom-right corners
+        if (whySection) {
+          const r = whySection.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.78)));
+          if (p >= 0.995) {
+            whySection.style.clipPath = "none";
+            if (whyDialTint) whyDialTint.style.opacity = "0";
+          } else {
+            // Starts as upside-down semicircle (16% radius at 50% 0%) and spreads smoothly to 145% (all corners)
+            const radius = (16 + 129 * (p * p * (3 - 2 * p))).toFixed(1);
+            whySection.style.clipPath = `circle(${radius}% at 50% 0%)`;
+            // Cream dial tint fades out quickly (0..0.32) so the half-circle turns black before spreading!
+            if (whyDialTint) {
+              const tint = Math.max(0, 1 - p / 0.32);
+              whyDialTint.style.opacity = tint.toFixed(3);
+            }
+          }
         }
 
-        // B) Panel 4 ("What is feng shui?") right-to-left glide-in on scroll
-        if (fengTopSection) {
-          const r = fengTopSection.getBoundingClientRect();
-          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.62)));
-          const tx = (1 - p) * 90;
-          fengTopSection.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-          fengTopSection.style.opacity = (0.25 + 0.75 * p).toFixed(3);
-        }
-
-        // C) Compass rotation
+        // B) Compass rotation
         if (compassImg) {
           const rect = compassImg.getBoundingClientRect();
           const progress = (vh - rect.top) / (vh + rect.height);
@@ -1014,7 +1065,7 @@
       }, { passive: true });
       updateScrollEffects();
 
-      const revealEls = document.querySelectorAll(".reveal-on-scroll, .clash-grid, .occasion-row");
+      const revealEls = document.querySelectorAll(".reveal-on-scroll, .occasion-row");
       if ("IntersectionObserver" in window) {
         const revObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {

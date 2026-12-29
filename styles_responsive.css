@@ -263,18 +263,19 @@ a, button {
 .hero__eyebrow {
   font-family: 'Bebas Neue', sans-serif;
   font-weight: 400;
-  font-size: clamp(24px, min(3.4vw, 4.8svh), 52px);
+  font-size: clamp(22px, min(3vw, 4.4svh), 46px);
   letter-spacing: 0.025em;
   line-height: 0.95;
   color: var(--text-eyebrow);
   position: relative;
   z-index: 5;
-  margin-inline-start: clamp(-215px, -16.5vw, -64px);
-  margin-block-end: clamp(-10px, -1.2svh, -4px);
+  margin-inline-start: max(-4.1em, -11vw);
+  margin-block-end: clamp(-8px, -1svh, -2px);
+  white-space: nowrap;
   animation: wipeInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-/* Central visual stage: eyebrow (DATE. on H) + HUGE wordmark + sun + opaque animated rider */
+/* Central visual stage: eyebrow (DATE. on H) + HUGE wordmark + sun + preloaded opaque animated riders */
 .hero__stage {
   position: relative;
   flex: 1 1 0;
@@ -341,18 +342,20 @@ a, button {
   margin-block-start: clamp(92px, 18svh, 200px);
 }
 
-.hero__horse {
+.hero__horse-layer {
+  grid-area: 1 / 1;
   block-size: clamp(210px, min(36vw, 40svh), 440px);
   inline-size: auto;
   max-inline-size: 88vw;
   object-fit: contain;
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
 }
 
-.hero__horse.is-swapping {
-  opacity: 0.25;
-  transform: scale(0.95);
+.hero__horse-layer.is-active {
+  opacity: 1;
 }
 
 /* Clean, minimal hand-drawn multi-color Chinese mountain waves (50% fewer hills, zero cutout edge) */
@@ -511,6 +514,7 @@ a, button {
    SECTION 2 — WHY A HORSE? (One Full Screen Panel + 3-Dot Timeline)
    ========================================================================== */
 .why-section {
+  position: relative;
   min-block-size: 100svh;
   background: var(--bg-why);
   border-block-start: 1px solid #161616;
@@ -518,6 +522,17 @@ a, button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  will-change: clip-path;
+}
+
+.why-dial-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, #fffdf7 0%, #f5ecd8 35%, #050505 70%);
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  will-change: opacity;
 }
 
 .why-grid {
@@ -586,7 +601,6 @@ a, button {
   overflow: hidden;
   background: #efefef;
   clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 2% 100%);
-  will-change: clip-path;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 }
@@ -602,7 +616,7 @@ a, button {
   z-index: 1;
 }
 
-.why-slant-rider {
+.why-slant-rider-layer {
   grid-area: 1 / 1;
   inline-size: clamp(260px, 40vw, 480px);
   block-size: auto;
@@ -611,7 +625,41 @@ a, button {
   margin-inline-start: 8%;
   z-index: 3;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
-  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.why-slant-rider-layer.is-active {
+  opacity: 1;
+}
+
+/* Original restored clouds on Panel 2 */
+.why-cloud {
+  position: absolute;
+  pointer-events: none;
+  block-size: auto;
+}
+
+.why-cloud--topleft {
+  inset-inline-start: 0%;
+  inset-block-start: 17%;
+  inline-size: clamp(130px, 24vw, 280px);
+  z-index: 4;
+}
+
+.why-cloud--right {
+  inset-inline-end: 0;
+  inset-block-start: 52%;
+  inline-size: clamp(90px, 14vw, 175px);
+  z-index: 2;
+}
+
+.why-cloud--bottom {
+  inset-inline-start: 48%;
+  inset-block-end: 14%;
+  inline-size: clamp(120px, 20vw, 240px);
+  z-index: 4;
 }
 
 /* 3-Step Timeline in normal flow below the split grid */
@@ -809,7 +857,8 @@ a, button {
    SECTION 4 — WHAT IS FENG SHUI? (Exact 720px-proportioned Editorial Panel)
    ========================================================================== */
 .feng-wrapper {
-  background: #161416;
+  background: #000000;
+  overflow: hidden;
 }
 
 .feng-container {
@@ -817,16 +866,24 @@ a, button {
   overflow: clip;
 }
 
-/* Band 4A: Dark Feng Shui */
+/* Band 4A: Dark Feng Shui — pure black bg, slides right-to-left ONLY when scrolled into view */
 .feng-top {
   background:
     radial-gradient(ellipse 300px 110px at 45% 98%, rgba(125, 22, 18, 0.65), transparent 75%),
-    var(--bg-dark-card);
+    #000000;
   padding: clamp(32px, 4.5vw, 48px) max(clamp(20px, 4vw, 56px), calc((100% - 1140px) / 2));
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3vw, 28px);
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
   will-change: transform, opacity;
+}
+
+.feng-wrapper.is-slid-in .feng-top {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
 .feng-h1 {
@@ -1561,6 +1618,36 @@ a, button {
   letter-spacing: 0.12em;
   line-height: 1;
   color: #fff3d6;
+}
+
+.lantern-gold-icon {
+  position: absolute;
+  inset-block-start: 56%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%) translateZ(18px);
+  inline-size: 66%;
+  max-block-size: 52%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(60, 4, 2, 0.55));
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lantern-gold-icon.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) translateZ(18px) scale(0.85);
+}
+
+.feng-clash {
+  transform: translate3d(100%, 0, 0);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 240ms, opacity 0.6s ease 240ms;
+  will-change: transform, opacity;
+}
+
+.feng-wrapper.is-slid-in .feng-clash {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
 .lantern-tail-canvas {
