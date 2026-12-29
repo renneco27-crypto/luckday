@@ -629,6 +629,8 @@ a, button {
   overflow: hidden;
   background: #efefef;
   clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 2% 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
 }
 
 .why-slant-sun {
@@ -688,20 +690,15 @@ a, button {
   z-index: 6;
 }
 
-.why-bottom-wave {
+/* Solid edge-to-edge bottom red/orange/yellow wave reaching the left slant edge (no internal fade!) */
+.why-bottom-wave-svg {
   position: absolute;
-  inset-inline-start: 0%;
-  inset-inline-end: 0%;
-  inset-block-end: -2px;
+  inset-inline: 0;
+  inset-block-end: 0;
   inline-size: 100%;
-  block-size: auto;
-  max-block-size: 28%;
-  object-fit: cover;
-  object-position: left bottom;
-  z-index: 7;
+  block-size: clamp(80px, 20%, 155px);
+  z-index: 4;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
 }
 
 /* 3-Step Timeline in normal flow below the split grid */
