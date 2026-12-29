@@ -429,6 +429,8 @@ a, button {
   justify-content: flex-end;
   align-items: center;
   position: relative;
+  perspective: 900px;
+  perspective-origin: 50% 100%;
 }
 
 .hero__dial-viewport {
@@ -439,6 +441,9 @@ a, button {
   cursor: grab;
   user-select: none;
   touch-action: pan-y;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .hero__dial-viewport:active {
@@ -516,23 +521,33 @@ a, button {
 .why-section {
   position: relative;
   min-block-size: 100svh;
-  background: var(--bg-why);
+  background: #000000;
   border-block-start: 1px solid #161616;
   overflow: clip;
+}
+
+/* Stage 1: Cream fill matching the Hero dial spreading from the upside-down dial at top-center */
+.why-cream-fill {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, #fffdf7 0%, #f5ecd8 52%, #e6d7b9 100%);
+  pointer-events: none;
+  z-index: 1;
+  clip-path: circle(14% at 50% 0%);
+  will-change: clip-path, opacity;
+}
+
+/* Stage 2: Halfway through scroll, black panel + elements spread UP & DOWN to cover the cream fill */
+.why-black-reveal {
+  position: relative;
+  z-index: 2;
+  min-block-size: 100svh;
+  background: var(--bg-why);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  clip-path: inset(50% 0 50% 0);
   will-change: clip-path;
-}
-
-.why-dial-tint {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 0%, #fffdf7 0%, #f5ecd8 35%, #050505 70%);
-  pointer-events: none;
-  z-index: 20;
-  opacity: 0;
-  will-change: opacity;
 }
 
 .why-grid {
