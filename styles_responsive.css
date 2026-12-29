@@ -537,6 +537,12 @@ a, button {
   z-index: 1;
   clip-path: circle(14% at 50% 0%);
   will-change: clip-path, opacity;
+  transition: opacity 0.4s ease;
+}
+
+.why-section.is-envelope-done .why-cream-fill {
+  opacity: 0 !important;
+  visibility: hidden;
 }
 
 /* Stage 2: Halfway through scroll, black panel + elements spread UP & DOWN to cover the cream fill */
@@ -550,6 +556,11 @@ a, button {
   justify-content: space-between;
   clip-path: inset(50% 0 50% 0);
   will-change: clip-path;
+}
+
+.why-section.is-envelope-done .why-black-reveal {
+  clip-path: inset(0% 0 0% 0) !important;
+  transition: clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .why-grid {
@@ -617,10 +628,7 @@ a, button {
   place-items: center;
   overflow: hidden;
   background: #efefef;
-  clip-path: polygon(
-    22% 0%, 100% 0%, 100% 91%,
-    88% 95%, 74% 90%, 58% 96%, 40% 91%, 22% 96%, 4% 92%
-  );
+  clip-path: url(#why-slant-clip);
 }
 
 .why-slant-sun {
@@ -1598,12 +1606,22 @@ a, button {
   flex-direction: column;
   align-items: center;
   inline-size: 100%;
-  max-inline-size: clamp(125px, 16vw, 185px);
+  max-inline-size: clamp(140px, 18vw, 208px);
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
   transform: scaleX(1.08) rotateX(6deg) rotateZ(var(--sway, 0deg));
   will-change: transform;
   filter: drop-shadow(0 18px 26px rgba(186, 9, 5, 0.22));
+}
+
+/* Original varied proportions: left wide & round, middle & right narrower tall oval */
+.lantern-item[data-lantern="you"] .lantern-rig {
+  max-inline-size: clamp(148px, 19.5vw, 224px);
+}
+
+.lantern-item[data-lantern="partner"] .lantern-rig,
+.lantern-item[data-lantern="date"] .lantern-rig {
+  max-inline-size: clamp(114px, 14.8vw, 172px);
 }
 
 .lantern-body-wrap {

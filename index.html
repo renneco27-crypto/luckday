@@ -67,10 +67,18 @@
       <path d="M-40,420 L-40,235 Q255,115 475,265 Q610,355 720,295 Q830,355 975,255 Q1190,110 1480,255 L1480,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
       <!-- Warm yellow inner glow ridge behind the dial -->
       <path d="M-40,420 L-40,305 Q310,215 555,320 Q720,380 885,320 Q1145,215 1480,315 L1480,420 Z" fill="#ffbe18"/>
-      <!-- Enlarged bottom-left black inverted-U mountain (caption text sits 100% INSIDE it) -->
-      <path d="M-40,420 L-40,185 Q135,105 320,225 Q435,300 495,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+      <!-- Trimmed bottom-left black inverted-U mountain (just enough room + margin for caption & red dash) -->
+      <path d="M-40,420 L-40,262 Q105,212 248,295 Q332,344 378,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
       <!-- Matching bottom-right black inverted-U mountain -->
-      <path d="M1480,420 L1480,235 Q1320,160 1165,280 Q1075,350 1020,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+      <path d="M1480,420 L1480,262 Q1340,212 1196,295 Q1112,344 1066,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+    </svg>
+    <!-- Smooth cubic-Bezier bottom mountain wave clipPath for Panel 2 white slant (zero jaggy teeth) -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <clipPath id="why-slant-clip" clipPathUnits="objectBoundingBox">
+          <path d="M 0.22,0 L 1,0 L 1,0.91 C 0.90,0.96 0.80,0.88 0.66,0.94 C 0.52,0.99 0.40,0.89 0.24,0.95 C 0.14,0.98 0.06,0.94 0.02,0.92 Z"/>
+        </clipPath>
+      </defs>
     </svg>
     <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
@@ -207,7 +215,7 @@
         <div class="lantern-item" data-lantern="partner" title="Drag to sway lantern">
           <div class="lantern-rig">
             <div class="lantern-body-wrap">
-              <img class="lantern-body-img" src="./assets_clean/p3_lantern_blank_body.png" alt="Blank red silk lantern for partner animal" draggable="false">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_oval_blank_body.png" alt="Tall oval blank red silk lantern for partner animal" draggable="false">
               <img id="icon-partner" class="lantern-gold-icon" src="./assets_clean/icons/icon_dog.png" alt="Dog gold lantern icon" draggable="false">
               <div id="emblem-partner" class="lantern-emblem" aria-hidden="true">
                 <span class="lantern-emblem__hanzi">狗</span>
@@ -220,7 +228,7 @@
         <div class="lantern-item" data-lantern="date" title="Drag to sway lantern">
           <div class="lantern-rig">
             <div class="lantern-body-wrap">
-              <img class="lantern-body-img" src="./assets_clean/p3_lantern_blank_body.png" alt="Blank red silk lantern for date verdict" draggable="false">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_oval_blank_body.png" alt="Tall oval blank red silk lantern for date verdict" draggable="false">
               <img id="icon-date" class="lantern-gold-icon" src="./assets_clean/icons/icon_moon.png" alt="Date gold lantern icon" draggable="false">
               <div id="emblem-date" class="lantern-emblem" aria-hidden="true">
                 <span class="lantern-emblem__hanzi">月</span>
@@ -1051,20 +1059,22 @@
             dialViewport.style.transform = `rotateX(${degX}deg)`;
           }
 
-          // 2) Cream fill spreads out from the upside-down dial at top-center (p: 0.18 -> 0.58)
-          if (whyCreamFill) {
+          // Auto-finish the envelope whenever the user lands/snaps on Panel 2 (eliminates leftover top/bottom white lines!)
+          const isLanded = p >= 0.72 || Math.abs(r.top) < vh * 0.22;
+          whySection.classList.toggle("is-envelope-done", isLanded);
+
+          // 2) Cream fill spreads out from the upside-down dial at top-center (p: 0.16 -> 0.58)
+          if (whyCreamFill && !isLanded) {
             const creamT = Math.max(0, Math.min(1, (p - 0.16) / 0.42));
             const creamEase = creamT * creamT * (3 - 2 * creamT);
             const radius = (14 + 136 * creamEase).toFixed(1);
             whyCreamFill.style.clipPath = `circle(${radius}% at 50% 0%)`;
-            whyCreamFill.style.opacity = p >= 0.99 ? "0" : "1";
+            whyCreamFill.style.opacity = "1";
           }
 
           // 3) Halfway (p: 0.48 -> 1.00): turns black and spreads UP & DOWN to cover the cream fill
-          if (whyBlackReveal) {
-            if (p >= 0.99) {
-              whyBlackReveal.style.clipPath = "none";
-            } else if (p <= 0.48) {
+          if (whyBlackReveal && !isLanded) {
+            if (p <= 0.48) {
               whyBlackReveal.style.clipPath = "inset(50% 0 50% 0)";
             } else {
               const blackT = Math.max(0, Math.min(1, (p - 0.48) / 0.50));
