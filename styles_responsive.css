@@ -280,7 +280,7 @@ a, button {
 
 .hero__sun {
   grid-area: 1 / 1;
-  inline-size: clamp(210px, 38vw, 520px);
+  inline-size: clamp(200px, min(36vw, 42svh), 500px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--gold-sun);
@@ -298,10 +298,10 @@ a, button {
 
 .hero__horse {
   grid-area: 1 / 1;
-  inline-size: clamp(250px, 44vw, 620px);
+  inline-size: clamp(230px, min(42vw, 48svh), 580px);
   block-size: auto;
   z-index: 4;
-  margin-block-start: clamp(54px, 10.5vw, 155px);
+  margin-block-start: clamp(44px, min(9vw, 10svh), 135px);
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
 }
 
@@ -534,16 +534,17 @@ a, button {
    SECTION 3 — CHECK YOUR DATE (One Full Screen Panel)
    ========================================================================== */
 .checker-section {
-  min-block-size: 100svh;
   background: var(--bg-black);
-  padding-block: 0 clamp(44px, 6vw, 72px);
+  padding-block: 0 clamp(32px, 4.5vw, 56px);
   overflow: clip;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
 }
 
 .lantern-row {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
@@ -561,17 +562,19 @@ a, button {
 
 .lantern-item img {
   inline-size: 100%;
-  max-inline-size: 280px;
+  max-inline-size: clamp(150px, 20vw, 225px);
   block-size: auto;
   object-fit: contain;
 }
 
 .checker-content {
-  margin-block-start: clamp(12px, 2vw, 20px);
+  position: relative;
+  z-index: 2;
+  margin-block-start: clamp(-84px, -8vw, -40px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 24px);
+  gap: clamp(14px, 2vw, 22px);
   text-align: center;
 }
 
