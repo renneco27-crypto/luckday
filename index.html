@@ -57,14 +57,19 @@
       </div>
     </header>
 
-    <!-- Clean, minimal multi-color Chinese mountain waves (50% fewer hills, zero rectangular cutoff) -->
-    <svg class="hero__hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M-20,126 C180,58 340,152 540,118 C700,90 820,96 980,126 C1160,160 1310,68 1460,112 L1460,240 L-20,240 Z" fill="#b80806" stroke="#180404" stroke-width="2.5"/>
-      <path d="M-20,154 C210,104 370,186 580,148 C730,120 860,128 1020,158 C1190,190 1320,112 1460,142 L1460,240 L-20,240 Z" fill="#e83d30" stroke="#180404" stroke-width="2"/>
-      <path d="M-20,136 C165,86 320,200 535,162 C695,134 815,136 975,168 C1160,204 1300,96 1460,138 L1460,240 L-20,240 Z" fill="#f59b00" stroke="#180404" stroke-width="2.5"/>
-      <path d="M-20,174 C190,142 360,214 580,188 C740,168 890,172 1060,196 C1220,218 1340,154 1460,176 L1460,240 L-20,240 Z" fill="#ffc118"/>
-      <path d="M-20,240 L-20,182 C110,138 245,212 405,240 Z" fill="#000000"/>
-      <path d="M1460,240 L1460,178 C1330,134 1190,210 1035,240 Z" fill="#000000"/>
+    <!-- Tall, wavy traced Chinese mountain hills matching original commit silhouette & flowing behind dial -->
+    <svg class="hero__hills-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Tall sweeping left & right crimson mountain peaks flowing continuously behind the dial -->
+      <path d="M-20,175 C110,60 250,240 460,210 C610,188 730,255 910,225 C1110,192 1260,82 1460,160 L1460,420 L-20,420 Z" fill="#c30000" stroke="#180404" stroke-width="3"/>
+      <!-- Mid bright red ridge -->
+      <path d="M-20,235 C150,150 310,300 540,265 C710,240 830,275 1010,252 C1190,228 1310,138 1460,205 L1460,420 L-20,420 Z" fill="#e2160c" stroke="#180404" stroke-width="2.5"/>
+      <!-- Tall sweeping golden-orange ribbon crest (left high arch + right high sweep) -->
+      <path d="M-20,155 C130,98 280,315 510,278 C680,250 810,268 985,290 C1165,312 1295,120 1460,188 L1460,420 L-20,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
+      <!-- Warm yellow foreground crest -->
+      <path d="M-20,290 C190,215 370,350 610,315 C780,290 930,310 1120,335 C1270,355 1365,245 1460,282 L1460,420 L-20,420 Z" fill="#ffb818"/>
+      <!-- Dramatic tall black negative-space mountain curves on bottom-left & bottom-right -->
+      <path d="M-20,420 L-20,275 C115,212 250,342 430,420 Z" fill="#000000"/>
+      <path d="M1460,420 L1460,270 C1325,208 1185,340 1010,420 Z" fill="#000000"/>
     </svg>
     <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
@@ -153,6 +158,7 @@
             <img class="why-slant-rider-layer" data-why-animal="RAT" src="./assets_clean/anim_rat.webp" alt="Animated Metal Rat rider over golden sun" decoding="async">
             <img class="why-cloud why-cloud--right" src="./assets_clean/p2_cloud_right.png" alt="" aria-hidden="true">
             <img class="why-cloud why-cloud--bottom" src="./assets_clean/p2_cloud_bottom.png" alt="" aria-hidden="true">
+            <img class="why-bottom-wave" src="./assets_clean/p2_bottom_wave.png" alt="" aria-hidden="true">
           </div>
         </div>
       </div>
@@ -989,12 +995,12 @@
           if (clashYou || clashPartner) {
             setLanternIcon(iconDate, embDate, "CLASH");
             out.classList.add("is-clash");
-            const who = clashYou && clashPartner ? "both animals" : (clashYou ? you : partner);
-            out.textContent = `CLASH · ${raw} carries the ${dayAnimal} branch — opposite clash with ${who}. Consider choosing an adjacent clear day.`;
+            const who = clashYou && clashPartner ? `${you} and ${partner}` : (clashYou ? you : partner);
+            out.innerHTML = `<span class="checker-verdict-word">CLASH</span><p class="checker-verdict-sentence">Opposite branches collide for ${who} on ${raw} (${dayAnimal} day) — choose an adjacent day so your animals move in harmony.</p>`;
           } else {
             setLanternIcon(iconDate, embDate, "CLEAR");
             out.classList.remove("is-clash");
-            out.textContent = `CLEAR · ${raw} carries the ${dayAnimal} branch — clear of clashes for ${you} & ${partner}. A harmonious day for milestones.`;
+            out.innerHTML = `<span class="checker-verdict-word">CLEAR</span><p class="checker-verdict-sentence">The almanac opens cleanly for ${you} and ${partner} on ${raw} (${dayAnimal} day) — steady, auspicious energy for your milestone.</p>`;
           }
         });
       }

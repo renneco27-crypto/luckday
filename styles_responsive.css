@@ -174,7 +174,9 @@ a, button {
   position: relative;
   min-block-size: 100svh;
   background: var(--bg-black);
-  overflow: clip;
+  overflow-x: clip;
+  overflow-y: visible;
+  z-index: 6;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -358,13 +360,13 @@ a, button {
   opacity: 1;
 }
 
-/* Clean, minimal hand-drawn multi-color Chinese mountain waves (50% fewer hills, zero cutout edge) */
+/* Tall, wavy traced Chinese mountain hills matching original commit silhouette & flowing behind dial */
 .hero__hills-svg {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   inline-size: 100%;
-  block-size: clamp(120px, 23svh, 240px);
+  block-size: clamp(220px, 42svh, 420px);
   pointer-events: none;
   z-index: 3;
 }
@@ -677,6 +679,19 @@ a, button {
   z-index: 4;
 }
 
+.why-bottom-wave {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 26%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 4;
+  pointer-events: none;
+}
+
 /* 3-Step Timeline in normal flow below the split grid */
 .timeline-band {
   background: var(--bg-why);
@@ -848,24 +863,36 @@ a, button {
 }
 
 .checker-result {
-  max-inline-size: 560px;
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 195, 42, 0.35);
-  background: rgba(255, 195, 42, 0.08);
-  color: #f7e8db;
-  font-size: 15px;
-  line-height: 1.5;
+  max-inline-size: 620px;
+  padding-block: 6px;
   display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
 }
 
 .checker-result.is-visible {
-  display: block;
+  display: flex;
 }
 
-.checker-result.is-clash {
-  border-color: rgba(236, 28, 21, 0.55);
-  background: rgba(236, 28, 21, 0.14);
+.checker-verdict-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  color: var(--gold-sun);
+}
+
+.checker-result.is-clash .checker-verdict-word {
+  color: var(--red-cta);
+}
+
+.checker-verdict-sentence {
+  font-size: clamp(15px, 1.35vw, 18px);
+  line-height: 1.45;
+  color: #e8e0d5;
+  max-inline-size: 46ch;
 }
 
 /* ==========================================================================
