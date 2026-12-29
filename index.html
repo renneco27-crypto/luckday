@@ -57,8 +57,20 @@
       </div>
     </header>
 
-    <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_clouds_left.png" alt="" aria-hidden="true">
-    <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_clouds_right.png" alt="" aria-hidden="true">
+    <!-- Seamless full-width mountain ribbon flowing behind the full-circle dial -->
+    <svg class="hero__hills-svg" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+      <!-- Back deep-red rolling hills -->
+      <path d="M-20,108 C140,42 290,152 480,102 C630,62 810,66 960,106 C1130,150 1280,52 1460,96 L1460,260 L-20,260 Z" fill="#c30000" stroke="#180404" stroke-width="2.5"/>
+      <!-- Mid crimson wave -->
+      <path d="M-20,144 C190,104 340,188 550,140 C700,106 840,114 990,148 C1170,188 1310,108 1460,136 L1460,260 L-20,260 Z" fill="#de140a"/>
+      <!-- Front golden-orange ribbon flowing edge-to-edge behind dial -->
+      <path d="M-20,118 C155,74 305,198 515,156 C675,124 795,126 955,160 C1145,200 1295,84 1460,126 L1460,260 L-20,260 Z" fill="#f59b00" stroke="#180404" stroke-width="2.5"/>
+      <!-- Matching black negative-space wave arcs on bottom-left & bottom-right -->
+      <path d="M-20,260 L-20,192 C110,142 245,222 415,260 Z" fill="#000000"/>
+      <path d="M1460,260 L1460,186 C1330,138 1190,220 1025,260 Z" fill="#000000"/>
+    </svg>
+    <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
+    <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
 
     <div class="wrap hero__body">
       <p class="hero__eyebrow">YOU PICKED THE DATE.</p>
@@ -66,9 +78,7 @@
       <div class="hero__stage">
         <div class="hero__sun" aria-hidden="true"></div>
         <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
-        <svg class="hero__wordmark-svg" viewBox="0 0 1200 340" role="img" aria-label="HORSE">
-          <text id="hero-wordmark-text" x="600" y="290" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" paint-order="stroke fill" font-family="'Inter', sans-serif" font-weight="900" font-size="368" letter-spacing="-14">HORSE</text>
-        </svg>
+        <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
         <div class="hero__horse-wrap">
           <img id="hero-horse-img" class="hero__horse" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high">
         </div>
@@ -499,7 +509,7 @@
       let currentWheelAngle = -30; // FEB at 12 o'clock
       let activeAnimalKey = "HORSE";
 
-      const wordmarkText = document.getElementById("hero-wordmark-text");
+      const wordmarkEl = document.getElementById("hero-wordmark");
       const heroHorse = document.getElementById("hero-horse-img");
       const heroCaption = document.getElementById("hero-caption-text");
       const dialViewport = document.getElementById("hero-dial-viewport");
@@ -515,9 +525,9 @@
       const tlSub2 = document.getElementById("tl-sub-2");
 
       function renderWordmark(word) {
-        if (!wordmarkText) return;
-        wordmarkText.innerHTML = word.split("").map((ch, idx) =>
-          `<tspan class="word-letter" style="animation-delay:${idx * 65}ms">${ch}</tspan>`
+        if (!wordmarkEl) return;
+        wordmarkEl.innerHTML = word.split("").map((ch, idx) =>
+          `<span class="word-letter-clip"><span class="word-letter" style="animation-delay:${idx * 75}ms">${ch}</span></span>`
         ).join("");
       }
       renderWordmark("HORSE");
@@ -719,8 +729,8 @@
             if (!this.dragging) return;
             const dx = e.clientX - this.lastX;
             this.lastX = e.clientX;
-            // Gentle graceful impulse in swipe direction
-            this.impulse(-dx * 0.0014);
+            // Responsive swipe lets you sway gracefully up to 180° or spin a full 360°
+            this.impulse(-dx * 0.0042);
           });
           const end = () => { this.dragging = false; };
           this.el.addEventListener("pointerup", end);
@@ -728,19 +738,22 @@
         }
 
         impulse(force) {
-          this.bodyVel = Math.max(-0.075, Math.min(0.075, this.bodyVel + force));
-          // Feed subtle delayed lateral momentum into the middle of the silk tail
+          this.bodyVel = Math.max(-0.34, Math.min(0.34, this.bodyVel + force));
           for (let i = 2; i < this.nodes.length; i++) {
-            this.nodes[i].oldX += force * 180 * (i / this.nodes.length);
+            this.nodes[i].oldX += force * 165 * (i / this.nodes.length);
           }
         }
 
         step(t) {
-          // 1. Slow, graceful gravity pendulum for lantern body (smooth damping, zero bounce)
+          // True 360° free pendulum gravity (no hard angle clamp!)
           const breeze = Math.sin(t * 0.95 + this.idx * 1.7) * 0.00018;
-          const gravityRestore = -0.014 * Math.sin(this.bodyAngle);
-          this.bodyVel = (this.bodyVel + gravityRestore + breeze) * 0.978;
-          this.bodyAngle = Math.max(-0.32, Math.min(0.32, this.bodyAngle + this.bodyVel));
+          const gravityRestore = -0.013 * Math.sin(this.bodyAngle);
+          this.bodyVel = (this.bodyVel + gravityRestore + breeze) * 0.985;
+          this.bodyAngle += this.bodyVel;
+          // Keep angle normalized neatly when resting near 0
+          if (Math.abs(this.bodyVel) < 0.001 && Math.abs(Math.sin(this.bodyAngle)) < 0.002) {
+            this.bodyAngle = Math.round(this.bodyAngle / (Math.PI * 2)) * (Math.PI * 2);
+          }
 
           if (this.rig) {
             this.rig.style.setProperty("--sway", (this.bodyAngle * 57.2958).toFixed(2) + "deg");
