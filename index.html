@@ -57,80 +57,82 @@
       </div>
     </header>
 
-    <!-- Stacked inverted-U Chinese mountains: 3 stacked peaks on left, 2 stacked peaks on right, seamless behind dial -->
-    <svg class="hero__hills-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Left Mountain 1 (tall back crimson inverted-U) + Right Mountain 1 (tall back crimson inverted-U) -->
-      <path d="M-40,420 L-40,140 Q95,-10 250,185 Q390,340 530,275 L920,275 Q1060,335 1190,155 Q1320,-15 1480,145 L1480,420 Z" fill="#b80806" stroke="#180404" stroke-width="3"/>
-      <!-- Left Mountain 2 (mid scarlet inverted-U) + Right Mountain 2 (mid scarlet/orange inverted-U) -->
-      <path d="M-40,420 L-40,210 Q180,55 375,230 Q495,335 615,295 L830,295 Q965,330 1105,190 Q1265,40 1480,220 L1480,420 Z" fill="#e21c0e" stroke="#180404" stroke-width="2.5"/>
-      <!-- Left Mountain 3 (front golden-orange inverted-U stepping toward dial) + Right foreground golden-orange inverted-U -->
-      <path d="M-40,420 L-40,235 Q255,115 475,265 Q610,355 720,295 Q830,355 975,255 Q1190,110 1480,255 L1480,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
-      <!-- Warm yellow inner glow ridge behind the dial -->
-      <path d="M-40,420 L-40,305 Q310,215 555,320 Q720,380 885,320 Q1145,215 1480,315 L1480,420 Z" fill="#ffbe18"/>
-      <!-- Trimmed bottom-left black inverted-U mountain (just enough room + margin for caption & red dash) -->
-      <path d="M-40,420 L-40,262 Q105,212 248,295 Q332,344 378,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
-      <!-- Matching bottom-right black inverted-U mountain -->
-      <path d="M1480,420 L1480,262 Q1340,212 1196,295 Q1112,344 1066,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
-    </svg>
-    <!-- Smooth cubic-Bezier bottom mountain wave clipPath for Panel 2 white slant (zero jaggy teeth) -->
-    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
-      <defs>
-        <clipPath id="why-slant-clip" clipPathUnits="objectBoundingBox">
-          <path d="M 0.22,0 L 1,0 L 1,0.91 C 0.90,0.96 0.80,0.88 0.66,0.94 C 0.52,0.99 0.40,0.89 0.24,0.95 C 0.14,0.98 0.06,0.94 0.02,0.92 Z"/>
-        </clipPath>
-      </defs>
-    </svg>
-    <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
-    <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
+    <div class="hero-stage-shell">
+      <!-- Stacked inverted-U Chinese mountains: 3 stacked peaks on left, 2 stacked peaks on right, seamless behind dial -->
+      <svg class="hero__hills-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Left Mountain 1 (tall back crimson inverted-U) + Right Mountain 1 (tall back crimson inverted-U) -->
+        <path d="M-40,420 L-40,140 Q95,-10 250,185 Q390,340 530,275 L920,275 Q1060,335 1190,155 Q1320,-15 1480,145 L1480,420 Z" fill="#b80806" stroke="#180404" stroke-width="3"/>
+        <!-- Left Mountain 2 (mid scarlet inverted-U) + Right Mountain 2 (mid scarlet/orange inverted-U) -->
+        <path d="M-40,420 L-40,210 Q180,55 375,230 Q495,335 615,295 L830,295 Q965,330 1105,190 Q1265,40 1480,220 L1480,420 Z" fill="#e21c0e" stroke="#180404" stroke-width="2.5"/>
+        <!-- Left Mountain 3 (front golden-orange inverted-U stepping toward dial) + Right foreground golden-orange inverted-U -->
+        <path d="M-40,420 L-40,235 Q255,115 475,265 Q610,355 720,295 Q830,355 975,255 Q1190,110 1480,255 L1480,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
+        <!-- Warm yellow inner glow ridge behind the dial -->
+        <path d="M-40,420 L-40,305 Q310,215 555,320 Q720,380 885,320 Q1145,215 1480,315 L1480,420 Z" fill="#ffbe18"/>
+        <!-- Trimmed bottom-left black inverted-U mountain (just enough room + margin for caption & red dash) -->
+        <path d="M-40,420 L-40,262 Q105,212 248,295 Q332,344 378,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+        <!-- Matching bottom-right black inverted-U mountain -->
+        <path d="M1480,420 L1480,262 Q1340,212 1196,295 Q1112,344 1066,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+      </svg>
+      <!-- Smooth cubic-Bezier bottom mountain wave clipPath for Panel 2 white slant (zero jaggy teeth) -->
+      <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+          <clipPath id="why-slant-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.22,0 L 1,0 L 1,0.91 C 0.90,0.96 0.80,0.88 0.66,0.94 C 0.52,0.99 0.40,0.89 0.24,0.95 C 0.14,0.98 0.06,0.94 0.02,0.92 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
+      <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
 
-    <div class="wrap hero__body">
-      <div class="hero__stage">
-        <div class="hero__sun" aria-hidden="true"></div>
-        <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
-        <div class="hero__wordmark-group">
-          <p class="hero__eyebrow">YOU PICKED THE DATE.</p>
-          <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
-        </div>
-        <div class="hero__horse-wrap">
-          <img class="hero__horse-layer is-active" data-hero-animal="HORSE" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high" decoding="async">
-          <img class="hero__horse-layer" data-hero-animal="GOAT" src="./assets_clean/anim_goat.webp" alt="Animated lacquer goat with crimson rider" decoding="async">
-          <img class="hero__horse-layer" data-hero-animal="DOG" src="./assets_clean/anim_dog.webp" alt="Animated lacquer dog with crimson rider" decoding="async">
-          <img class="hero__horse-layer" data-hero-animal="RAT" src="./assets_clean/anim_rat.webp" alt="Animated lacquer rat with crimson rider" decoding="async">
-        </div>
-      </div>
-
-      <div class="hero__bottom">
-        <div class="hero__caption">
-          <p id="hero-caption-text">Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.</p>
-          <span class="hero__dash" aria-hidden="true"></span>
-        </div>
-
-        <div class="hero__dial-wrap">
-          <div id="hero-dial-viewport" class="hero__dial-viewport" role="slider" tabindex="0" aria-label="Spin full-circle almanac dial to pick month" aria-valuemin="0" aria-valuemax="11" aria-valuenow="1">
-            <span class="hero__dial-pointer" aria-hidden="true"></span>
-            <svg id="hero-dial-wheel" class="hero__dial-wheel" viewBox="0 0 360 360" aria-hidden="true">
-              <defs>
-                <radialGradient id="dialCream" cx="50%" cy="45%" r="55%">
-                  <stop offset="0%" stop-color="#fffdf7"/>
-                  <stop offset="78%" stop-color="#f5ecd8"/>
-                  <stop offset="100%" stop-color="#e3d3b4"/>
-                </radialGradient>
-              </defs>
-              <circle cx="180" cy="180" r="174" fill="url(#dialCream)" stroke="#c7b08a" stroke-width="3"/>
-              <circle cx="180" cy="180" r="154" fill="none" stroke="#d5c2a0" stroke-width="1.2" stroke-dasharray="3 5"/>
-              <circle cx="180" cy="180" r="112" fill="none" stroke="#d9c8a9" stroke-width="1.5"/>
-              <g id="dial-ticks-group"></g>
-            </svg>
-            <span class="hero__dial-center-label">PICK YOUR DATE</span>
+      <div class="wrap hero__body">
+        <div class="hero__stage">
+          <div class="hero__sun" aria-hidden="true"></div>
+          <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
+          <div class="hero__wordmark-group">
+            <p class="hero__eyebrow">YOU PICKED THE DATE.</p>
+            <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
+          </div>
+          <div class="hero__horse-wrap">
+            <img class="hero__horse-layer is-active" data-hero-animal="HORSE" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high" decoding="async">
+            <img class="hero__horse-layer" data-hero-animal="GOAT" src="./assets_clean/anim_goat.webp" alt="Animated lacquer goat with crimson rider" decoding="async">
+            <img class="hero__horse-layer" data-hero-animal="DOG" src="./assets_clean/anim_dog.webp" alt="Animated lacquer dog with crimson rider" decoding="async">
+            <img class="hero__horse-layer" data-hero-animal="RAT" src="./assets_clean/anim_rat.webp" alt="Animated lacquer rat with crimson rider" decoding="async">
           </div>
         </div>
 
-        <div class="hero__cta-col">
-          <p class="hero__didyou">DID YOU<br>CHECK IT?</p>
-          <a href="#checker" class="btn-rect" id="hero-check-btn">
-            <span>Check my date</span>
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+        <div class="hero__bottom">
+          <div class="hero__caption">
+            <p id="hero-caption-text">Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.</p>
+            <span class="hero__dash" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero__dial-wrap">
+            <div id="hero-dial-viewport" class="hero__dial-viewport" role="slider" tabindex="0" aria-label="Spin full-circle almanac dial to pick month" aria-valuemin="0" aria-valuemax="11" aria-valuenow="1">
+              <span class="hero__dial-pointer" aria-hidden="true"></span>
+              <svg id="hero-dial-wheel" class="hero__dial-wheel" viewBox="0 0 360 360" aria-hidden="true">
+                <defs>
+                  <radialGradient id="dialCream" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#fffdf7"/>
+                    <stop offset="78%" stop-color="#f5ecd8"/>
+                    <stop offset="100%" stop-color="#e3d3b4"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="180" cy="180" r="174" fill="url(#dialCream)" stroke="#c7b08a" stroke-width="3"/>
+                <circle cx="180" cy="180" r="154" fill="none" stroke="#d5c2a0" stroke-width="1.2" stroke-dasharray="3 5"/>
+                <circle cx="180" cy="180" r="112" fill="none" stroke="#d9c8a9" stroke-width="1.5"/>
+                <g id="dial-ticks-group"></g>
+              </svg>
+              <span class="hero__dial-center-label">PICK YOUR DATE</span>
+            </div>
+          </div>
+
+          <div class="hero__cta-col">
+            <p class="hero__didyou">DID YOU<br>CHECK IT?</p>
+            <a href="#checker" class="btn-rect" id="hero-check-btn">
+              <span>Check my date</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m0 0-4.5-4.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </div>

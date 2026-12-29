@@ -251,6 +251,15 @@ a, button {
   flex-shrink: 0;
 }
 
+.hero-stage-shell {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 0;
+  inline-size: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .hero__body {
   position: relative;
   flex: 1 1 0;
@@ -1855,12 +1864,23 @@ a, button {
     inset-inline: 0;
   }
 
-  .hero__body {
+  .hero-stage-shell {
     flex: 0 0 auto;
     aspect-ratio: 16 / 10;
     max-block-size: 72svh;
     inline-size: 100%;
-    padding-block-start: 6px;
+    position: relative;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .hero__body {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    max-block-size: none;
+    inline-size: 100%;
+    padding-block: 6px 0;
+    padding-inline: 10px;
     justify-content: space-between;
   }
 
@@ -1894,51 +1914,63 @@ a, button {
   .hero__hills-svg {
     position: absolute;
     inset-inline: 0;
-    inset-block-end: auto;
-    inset-block-start: 56%;
-    block-size: clamp(95px, 27vw, 175px);
+    inset-block-start: auto;
+    inset-block-end: 0;
+    inline-size: 100%;
+    block-size: 46%;
   }
 
   .hero__cloud-art--left {
-    inset-block-end: auto;
-    inset-block-start: 49%;
+    inset-block-start: auto;
+    inset-block-end: 42%;
     inline-size: 26vw;
   }
 
   .hero__cloud-art--right {
-    inset-block-end: auto;
-    inset-block-start: 48%;
+    inset-block-start: auto;
+    inset-block-end: 42%;
     inline-size: 25vw;
   }
 
-  /* Keep exact desktop 3-column bottom bar: Caption | Dial | Did you check it? */
+  /* Keep exact desktop 3-column bottom bar flush on the bottom edge: Caption | Dial | Did you check it? */
   .hero__bottom {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(112px, 34vw) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 34vw) minmax(0, 1fr);
     align-items: end;
-    gap: 6px;
+    justify-items: stretch;
+    text-align: start;
+    gap: 4px;
+    padding-block-end: 0;
   }
 
   .hero__caption {
     order: 0;
+    justify-self: start;
+    align-self: end;
     align-items: flex-start;
     text-align: start;
-    padding-block-end: 6px;
+    padding-block-end: 5px;
+    padding-inline-start: 2px;
+    gap: 3px;
   }
 
   .hero__caption p {
-    font-size: clamp(8.5px, 2.2vw, 11.5px);
-    line-height: 1.25;
+    font-size: clamp(7px, 1.85vw, 10px);
+    line-height: 1.22;
+    max-inline-size: 120px;
   }
 
   .hero__dash {
-    inline-size: 22px;
+    inline-size: 18px;
     block-size: 2px;
-    margin-block-start: 3px;
+    margin-block-start: 2px;
   }
 
   .hero__dial-wrap {
     order: 0;
+    justify-self: center;
+    align-self: end;
+    padding-block-end: 0;
   }
 
   .hero__dial-viewport {
@@ -1953,31 +1985,36 @@ a, button {
   }
 
   .hero__dial-center-label {
-    font-size: 7px;
+    font-size: 6.5px;
     inset-block-end: 4px;
   }
 
   .hero__cta-col {
     order: 0;
+    justify-self: end;
+    align-self: end;
     align-items: flex-end;
     text-align: end;
-    padding-block-end: 6px;
-    gap: 4px;
+    padding-block-end: 5px;
+    padding-inline-end: 2px;
+    gap: 3px;
   }
 
   .hero__didyou {
-    font-size: clamp(15px, 4.2vw, 24px);
+    font-size: clamp(13px, 3.6vw, 21px);
+    line-height: 0.9;
   }
 
   .hero .btn-rect {
-    padding: 6px 10px;
-    font-size: clamp(8.5px, 2.2vw, 11px);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: clamp(7.5px, 2vw, 10.5px);
     gap: 4px;
   }
 
   .hero .btn-rect svg {
-    inline-size: 10px;
-    block-size: 10px;
+    inline-size: 9px;
+    block-size: 9px;
   }
 
   /* Panel 2 (Why a horse?): keep side-by-side desktop 2-column landscape centered vertically */
