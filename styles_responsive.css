@@ -280,7 +280,7 @@ a, button {
 
 .hero__sun {
   grid-area: 1 / 1;
-  inline-size: clamp(200px, min(36vw, 42svh), 500px);
+  inline-size: clamp(210px, 38vw, 520px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--gold-sun);
@@ -298,10 +298,10 @@ a, button {
 
 .hero__horse {
   grid-area: 1 / 1;
-  inline-size: clamp(230px, min(42vw, 48svh), 580px);
+  inline-size: clamp(280px, 44vw, 620px);
   block-size: auto;
   z-index: 4;
-  margin-block-start: clamp(44px, min(9vw, 10svh), 135px);
+  margin-block-start: clamp(36px, 7.5vw, 110px);
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
 }
 
@@ -316,12 +316,12 @@ a, button {
 
 .hero__cloud-art--left {
   inset-inline-start: 0;
-  inline-size: clamp(140px, 37vw, 680px);
+  inline-size: clamp(180px, 42vw, 760px);
 }
 
 .hero__cloud-art--right {
   inset-inline-end: 0;
-  inline-size: clamp(135px, 33vw, 620px);
+  inline-size: clamp(170px, 38vw, 700px);
 }
 
 /* Bottom 3-column bar: Caption | Almanac Dial | DID YOU CHECK IT? + CTA */
