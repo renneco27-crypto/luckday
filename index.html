@@ -66,11 +66,11 @@
       <div class="hero__stage">
         <div class="hero__sun" aria-hidden="true"></div>
         <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
-        <svg class="hero__wordmark-svg" viewBox="0 0 1200 320" role="img" aria-label="HORSE">
-          <text id="hero-wordmark-text" x="600" y="275" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" paint-order="stroke fill" font-family="'Inter', sans-serif" font-weight="900" font-size="338" letter-spacing="-14">HORSE</text>
+        <svg class="hero__wordmark-svg" viewBox="0 0 1200 340" role="img" aria-label="HORSE">
+          <text id="hero-wordmark-text" x="600" y="290" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" paint-order="stroke fill" font-family="'Inter', sans-serif" font-weight="900" font-size="368" letter-spacing="-14">HORSE</text>
         </svg>
         <div class="hero__horse-wrap">
-          <img id="hero-horse-img" class="hero__horse" src="./assets_clean/horse_rider_hd.png" alt="Black-and-gold lacquer horse with crimson rider galloping" fetchpriority="high">
+          <img id="hero-horse-img" class="hero__horse" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high">
         </div>
       </div>
 
@@ -81,9 +81,22 @@
         </div>
 
         <div class="hero__dial-wrap">
-          <div id="hero-dial-stage" class="hero__dial-stage" role="slider" tabindex="0" aria-label="Spin almanac dial to switch zodiac animal" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
-            <span id="hero-dial-badge" class="hero__dial-badge">FEB · HORSE (SPIN)</span>
-            <img id="hero-dial-img" class="hero__dial" src="./assets_clean/p1_dial.png" alt="Almanac date dial — drag or click to spin" draggable="false">
+          <div id="hero-dial-viewport" class="hero__dial-viewport" role="slider" tabindex="0" aria-label="Spin full-circle almanac dial to pick month" aria-valuemin="0" aria-valuemax="11" aria-valuenow="1">
+            <span class="hero__dial-pointer" aria-hidden="true"></span>
+            <svg id="hero-dial-wheel" class="hero__dial-wheel" viewBox="0 0 360 360" aria-hidden="true">
+              <defs>
+                <radialGradient id="dialCream" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#fffdf7"/>
+                  <stop offset="78%" stop-color="#f5ecd8"/>
+                  <stop offset="100%" stop-color="#e3d3b4"/>
+                </radialGradient>
+              </defs>
+              <circle cx="180" cy="180" r="174" fill="url(#dialCream)" stroke="#c7b08a" stroke-width="3"/>
+              <circle cx="180" cy="180" r="154" fill="none" stroke="#d5c2a0" stroke-width="1.2" stroke-dasharray="3 5"/>
+              <circle cx="180" cy="180" r="112" fill="none" stroke="#d9c8a9" stroke-width="1.5"/>
+              <g id="dial-ticks-group"></g>
+            </svg>
+            <span class="hero__dial-center-label">PICK YOUR DATE</span>
           </div>
         </div>
 
@@ -157,7 +170,7 @@
                 <span class="lantern-emblem__name">HORSE</span>
               </div>
             </div>
-            <img class="lantern-tail" src="./assets_clean/p3_lantern_left_tail.png" alt="" aria-hidden="true" draggable="false">
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_left_tail.png" width="320" height="260" aria-hidden="true"></canvas>
           </div>
         </div>
         <div class="lantern-item" data-lantern="partner" title="Swipe to sway lantern">
@@ -169,7 +182,7 @@
                 <span class="lantern-emblem__name">DOG</span>
               </div>
             </div>
-            <img class="lantern-tail" src="./assets_clean/p3_lantern_center_tail.png" alt="" aria-hidden="true" draggable="false">
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_center_tail.png" width="320" height="260" aria-hidden="true"></canvas>
           </div>
         </div>
         <div class="lantern-item" data-lantern="date" title="Swipe to sway lantern">
@@ -181,7 +194,7 @@
                 <span class="lantern-emblem__name">FEB 14</span>
               </div>
             </div>
-            <img class="lantern-tail" src="./assets_clean/p3_lantern_right_tail.png" alt="" aria-hidden="true" draggable="false">
+            <canvas class="lantern-tail-canvas" data-tail-src="./assets_clean/p3_lantern_right_tail.png" width="320" height="260" aria-hidden="true"></canvas>
           </div>
         </div>
       </div>
@@ -276,35 +289,37 @@
         </div>
       </section>
 
-      <section id="occasions" class="feng-occasions" aria-label="What can you check">
-        <h2 class="occasions-h2">What can you check?</h2>
-
-        <div class="occasion-row">
-          <div class="occasion-text">
-            <span class="occasion-num">01</span>
-            <h3 class="occasion-title">Weddings</h3>
-            <p class="occasion-desc">Check your couple&rsquo;s animals against the date.</p>
-          </div>
-          <img class="occasion-photo" src="./assets_clean/p4_weddings.png" alt="Glowing red wedding lanterns">
-        </div>
-
-        <div class="occasion-row occasion-row--flip">
-          <img class="occasion-photo" src="./assets_clean/p4_openings.png" alt="Traditional red doorway with brass coins">
-          <div class="occasion-text">
-            <span class="occasion-num">02</span>
-            <h3 class="occasion-title">Openings</h3>
-            <p class="occasion-desc">Check your animal before opening day.</p>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 
   <!-- ==================================================================
-       SECTION 5: FOOTER
+       SECTION 4C + SECTION 5: STICKY "WHAT CAN YOU CHECK?" + CURTAIN FOOTER
        ================================================================== -->
-  <div class="site-footer-outer">
-    <footer id="footer" class="site-footer" aria-label="Footer">
+  <div class="curtain-wrap">
+    <section id="occasions" class="feng-occasions" aria-label="What can you check">
+      <h2 class="occasions-h2">What can you check?</h2>
+
+      <div class="occasion-row">
+        <div class="occasion-text">
+          <span class="occasion-num">01</span>
+          <h3 class="occasion-title">Weddings</h3>
+          <p class="occasion-desc">Check your couple&rsquo;s animals against the date.</p>
+        </div>
+        <img class="occasion-photo" src="./assets_clean/p4_weddings.png" alt="Glowing red wedding lanterns">
+      </div>
+
+      <div class="occasion-row occasion-row--flip">
+        <img class="occasion-photo" src="./assets_clean/p4_openings.png" alt="Traditional red doorway with brass coins">
+        <div class="occasion-text">
+          <span class="occasion-num">02</span>
+          <h3 class="occasion-title">Openings</h3>
+          <p class="occasion-desc">Check your animal before opening day.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-footer-outer">
+      <footer id="footer" class="site-footer" aria-label="Footer">
       <div class="footer-inner">
         <div class="footer-cta">
           <h2 class="footer-cta__title">Got a big day coming?</h2>
@@ -382,6 +397,7 @@
         <span>corteslawrence@gmail.com</span>
       </div>
     </footer>
+    </div>
   </div>
 
   <script>
@@ -402,13 +418,13 @@
       };
 
       /* ======================================================================
-         1. HERO SPINNABLE DIAL + 4 MOCK ZODIAC ANIMALS (SYNCED WITH PANEL 2)
+         1. FULL 360° 12-MONTH ALMANAC DIAL + 4 REAL ANIMATED TRANSPARENT WEBP VIDEOS
          ====================================================================== */
-      const dialProfiles = [
-        {
+      const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+      const animalProfiles = {
+        HORSE: {
           animal: "HORSE",
-          month: "FEB",
-          angle: 0,
+          animSrc: "./assets_clean/anim_horse.webp",
           heroCaption: "Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.",
           whyTitle: "WHY A<br>HORSE?",
           whySubtitle: "YEAR OF THE FIRE HORSE.",
@@ -416,41 +432,11 @@
           tlDate0: "17 Feb 2026",
           tlSub0: "Fire Horse begins",
           tlDate2: "6 Feb 2027",
-          tlSub2: "Goat begins",
-          horseFilter: "drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+          tlSub2: "Goat begins"
         },
-        {
-          animal: "DOG",
-          month: "OCT",
-          angle: -18,
-          heroCaption: "Year of the Earth Dog.<br>Steady harmony for lasting vows.",
-          whyTitle: "WHY A<br>DOG?",
-          whySubtitle: "YEAR OF THE EARTH DOG.",
-          whyBody: "Loyal, grounded, and fiercely protective.<br>Dog energy anchors weddings, homes, and contracts.<br>Pairs naturally with Horse and Tiger.",
-          tlDate0: "8 Feb 2030",
-          tlSub0: "Earth Dog begins",
-          tlDate2: "27 Jan 2031",
-          tlSub2: "Pig begins",
-          horseFilter: "hue-rotate(-14deg) saturate(1.18) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
-        },
-        {
-          animal: "RAT",
-          month: "DEC",
-          angle: 18,
-          heroCaption: "Year of the Metal Rat.<br>Opposite Horse on the 12-branch wheel.",
-          whyTitle: "WHY A<br>RAT?",
-          whySubtitle: "YEAR OF THE METAL RAT.",
-          whyBody: "Quick-witted, sharp, and resourceful.<br>Rat sits directly opposite Horse on the compass.<br>Check clash days before major launches.",
-          tlDate0: "23 Jan 2032",
-          tlSub0: "Metal Rat begins",
-          tlDate2: "10 Feb 2033",
-          tlSub2: "Ox begins",
-          horseFilter: "hue-rotate(16deg) contrast(1.08) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
-        },
-        {
+        GOAT: {
           animal: "GOAT",
-          month: "JUN",
-          angle: -34,
+          animSrc: "./assets_clean/anim_goat.webp",
           heroCaption: "Year of the Fire Goat.<br>Arrives right after the Fire Horse.",
           whyTitle: "WHY A<br>GOAT?",
           whySubtitle: "YEAR OF THE FIRE GOAT.",
@@ -458,18 +444,66 @@
           tlDate0: "6 Feb 2027",
           tlSub0: "Fire Goat begins",
           tlDate2: "26 Jan 2028",
-          tlSub2: "Monkey begins",
-          horseFilter: "hue-rotate(8deg) brightness(1.06) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+          tlSub2: "Monkey begins"
+        },
+        DOG: {
+          animal: "DOG",
+          animSrc: "./assets_clean/anim_dog.webp",
+          heroCaption: "Year of the Earth Dog.<br>Steady harmony for lasting vows.",
+          whyTitle: "WHY A<br>DOG?",
+          whySubtitle: "YEAR OF THE EARTH DOG.",
+          whyBody: "Loyal, grounded, and fiercely protective.<br>Dog energy anchors weddings, homes, and contracts.<br>Pairs naturally with Horse and Tiger.",
+          tlDate0: "8 Feb 2030",
+          tlSub0: "Earth Dog begins",
+          tlDate2: "27 Jan 2031",
+          tlSub2: "Pig begins"
+        },
+        RAT: {
+          animal: "RAT",
+          animSrc: "./assets_clean/anim_rat.webp",
+          heroCaption: "Year of the Metal Rat.<br>Opposite Horse on the 12-branch wheel.",
+          whyTitle: "WHY A<br>RAT?",
+          whySubtitle: "YEAR OF THE METAL RAT.",
+          whyBody: "Quick-witted, sharp, and resourceful.<br>Rat sits directly opposite Horse on the compass.<br>Check clash days before major launches.",
+          tlDate0: "23 Jan 2032",
+          tlSub0: "Metal Rat begins",
+          tlDate2: "10 Feb 2033",
+          tlSub2: "Ox begins"
         }
+      };
+      // Map all 12 months smoothly onto the 4 animated characters
+      const monthToAnimal = [
+        "RAT", "HORSE", "HORSE", "GOAT", "GOAT", "GOAT",
+        "DOG", "DOG", "DOG", "DOG", "RAT", "RAT"
       ];
 
-      let activeProfile = 0;
+      // Build the 12-month full 360° SVG dial ticks & labels
+      const ticksGroup = document.getElementById("dial-ticks-group");
+      if (ticksGroup) {
+        let svgHtml = "";
+        for (let i = 0; i < 36; i++) {
+          const deg = i * 10;
+          const isMajor = i % 3 === 0;
+          const r1 = isMajor ? 156 : 163;
+          const r2 = 171;
+          svgHtml += `<line x1="180" y1="${180 - r1}" x2="180" y2="${180 - r2}" stroke="${isMajor ? '#8e281e' : '#b79e78'}" stroke-width="${isMajor ? 2 : 1}" transform="rotate(${deg} 180 180)"/>`;
+        }
+        months.forEach((m, i) => {
+          const deg = i * 30;
+          svgHtml += `<text x="180" y="44" text-anchor="middle" fill="#3a231c" font-family="'Inter', sans-serif" font-weight="800" font-size="14" letter-spacing="1.2" transform="rotate(${deg} 180 180)">${m}</text>`;
+        });
+        ticksGroup.innerHTML = svgHtml;
+      }
+
+      let currentMonthIndex = 1; // Start on FEB (HORSE)
+      let currentWheelAngle = -30; // FEB at 12 o'clock
+      let activeAnimalKey = "HORSE";
+
       const wordmarkText = document.getElementById("hero-wordmark-text");
       const heroHorse = document.getElementById("hero-horse-img");
       const heroCaption = document.getElementById("hero-caption-text");
-      const dialStage = document.getElementById("hero-dial-stage");
-      const dialImg = document.getElementById("hero-dial-img");
-      const dialBadge = document.getElementById("hero-dial-badge");
+      const dialViewport = document.getElementById("hero-dial-viewport");
+      const dialWheel = document.getElementById("hero-dial-wheel");
       const whyTitle = document.getElementById("why-title");
       const whySubtitle = document.getElementById("why-subtitle");
       const whyBody = document.getElementById("why-body");
@@ -487,6 +521,7 @@
         ).join("");
       }
       renderWordmark("HORSE");
+      if (dialWheel) dialWheel.style.transform = `rotate(${currentWheelAngle}deg)`;
 
       /* ======================================================================
          2. TIMELINE ANIMATION:
@@ -521,21 +556,14 @@
         const sub0Text = tlSub0 ? (tlSub0.dataset.fullText || "Fire Horse begins") : "";
         const sub2Text = tlSub2 ? (tlSub2.dataset.fullText || "Goat begins") : "";
 
-        // Step 1: First red circle expands outwards
         tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-dot-visible"), 80));
-        // Step 2: Line draws left-to-right to middle
         tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line1"), 360));
-        // Step 3: Yellow middle circle expands outwards
         tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-dot-visible"), 860));
-        // Step 4: Line draws from middle to end
         tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line2"), 1120));
-        // Step 5: Third circle expands outwards
         tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-dot-visible"), 1620));
-        // Step 6: Dates drop down
         tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-date-visible"), 520));
         tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-date-visible"), 1020));
         tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-date-visible"), 1760));
-        // Step 7: Typewriter without blinking cursor
         tlTimers.push(setTimeout(() => typeNoCursor(tlSub0, sub0Text, 38), 760));
         tlTimers.push(setTimeout(() => typeNoCursor(tlSub2, sub2Text, 38), 1980));
       }
@@ -555,146 +583,273 @@
         playTimeline();
       }
 
-      function applyDialProfile(idx, animateTimeline) {
-        activeProfile = ((idx % dialProfiles.length) + dialProfiles.length) % dialProfiles.length;
-        const p = dialProfiles[activeProfile];
-        if (dialStage) dialStage.setAttribute("aria-valuenow", String(activeProfile));
-        if (dialImg) dialImg.style.transform = `rotate(${p.angle}deg)`;
-        if (dialBadge) dialBadge.textContent = `${p.month} · ${p.animal} (SPIN)`;
-        if (heroCaption) heroCaption.innerHTML = p.heroCaption;
-        renderWordmark(p.animal);
+      function snapDialToMonth(stepDelta, animateTimeline) {
+        currentWheelAngle -= stepDelta * 30;
+        currentMonthIndex = ((Math.round(-currentWheelAngle / 30) % 12) + 12) % 12;
+        if (dialWheel) dialWheel.style.transform = `rotate(${currentWheelAngle}deg)`;
+        if (dialViewport) dialViewport.setAttribute("aria-valuenow", String(currentMonthIndex));
 
-        if (heroHorse) {
-          heroHorse.classList.add("is-swapping");
-          setTimeout(() => {
-            heroHorse.style.filter = p.horseFilter;
-            heroHorse.classList.remove("is-swapping");
-          }, 180);
+        const nextAnimal = monthToAnimal[currentMonthIndex];
+        if (nextAnimal !== activeAnimalKey) {
+          activeAnimalKey = nextAnimal;
+          const p = animalProfiles[nextAnimal];
+          if (heroCaption) heroCaption.innerHTML = p.heroCaption;
+          renderWordmark(p.animal);
+          if (heroHorse) {
+            heroHorse.classList.add("is-swapping");
+            setTimeout(() => {
+              heroHorse.src = p.animSrc;
+              heroHorse.classList.remove("is-swapping");
+            }, 150);
+          }
+          if (whyTitle) whyTitle.innerHTML = p.whyTitle;
+          if (whySubtitle) whySubtitle.textContent = p.whySubtitle;
+          if (whyBody) whyBody.innerHTML = p.whyBody;
+          if (tlDate0) tlDate0.textContent = p.tlDate0;
+          if (tlSub0) tlSub0.dataset.fullText = p.tlSub0;
+          if (tlDate2) tlDate2.textContent = p.tlDate2;
+          if (tlSub2) tlSub2.dataset.fullText = p.tlSub2;
+          if (animateTimeline) playTimeline();
         }
-
-        if (whyTitle) whyTitle.innerHTML = p.whyTitle;
-        if (whySubtitle) whySubtitle.textContent = p.whySubtitle;
-        if (whyBody) whyBody.innerHTML = p.whyBody;
-        if (tlDate0) tlDate0.textContent = p.tlDate0;
-        if (tlSub0) tlSub0.dataset.fullText = p.tlSub0;
-        if (tlDate2) tlDate2.textContent = p.tlDate2;
-        if (tlSub2) tlSub2.dataset.fullText = p.tlSub2;
-
-        if (animateTimeline) playTimeline();
       }
 
-      // Pointer drag + click + keyboard support on Hero Dial
-      if (dialStage && dialImg) {
+      // Full 360° continuous drag + click + keyboard on Hero Dial
+      if (dialViewport && dialWheel) {
         let dragging = false;
         let startX = 0;
-        let baseAngle = 0;
+        let startAngle = currentWheelAngle;
         let moved = false;
 
-        dialStage.addEventListener("pointerdown", (e) => {
+        dialViewport.addEventListener("pointerdown", (e) => {
           dragging = true;
           moved = false;
           startX = e.clientX;
-          baseAngle = dialProfiles[activeProfile].angle;
-          dialImg.classList.add("is-dragging");
-          dialStage.setPointerCapture(e.pointerId);
+          startAngle = currentWheelAngle;
+          dialWheel.classList.add("is-dragging");
+          dialViewport.setPointerCapture(e.pointerId);
         });
 
-        dialStage.addEventListener("pointermove", (e) => {
+        dialViewport.addEventListener("pointermove", (e) => {
           if (!dragging) return;
           const dx = e.clientX - startX;
-          if (Math.abs(dx) > 6) moved = true;
-          const nextAngle = Math.max(-45, Math.min(45, baseAngle + dx * 0.28));
-          dialImg.style.transform = `rotate(${nextAngle}deg)`;
+          if (Math.abs(dx) > 5) moved = true;
+          const liveAngle = startAngle + dx * 0.42;
+          dialWheel.style.transform = `rotate(${liveAngle}deg)`;
         });
 
         const endDrag = (e) => {
           if (!dragging) return;
           dragging = false;
-          dialImg.classList.remove("is-dragging");
+          dialWheel.classList.remove("is-dragging");
           const dx = e.clientX - startX;
           if (!moved) {
-            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
-          } else if (dx > 22) {
-            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
-          } else if (dx < -22) {
-            applyDialProfile(activeProfile - 1, timelinePlayedOnce);
+            // Single click advances smoothly to next month (FEB -> MAR -> APR...)
+            snapDialToMonth(1, timelinePlayedOnce);
           } else {
-            applyDialProfile(activeProfile, false);
+            const liveAngle = startAngle + dx * 0.42;
+            const snapped = Math.round(liveAngle / 30) * 30;
+            const deltaSteps = Math.round((currentWheelAngle - snapped) / 30);
+            snapDialToMonth(deltaSteps, timelinePlayedOnce);
           }
         };
 
-        dialStage.addEventListener("pointerup", endDrag);
-        dialStage.addEventListener("pointercancel", endDrag);
-        dialStage.addEventListener("keydown", (e) => {
+        dialViewport.addEventListener("pointerup", endDrag);
+        dialViewport.addEventListener("pointercancel", endDrag);
+        dialViewport.addEventListener("keydown", (e) => {
           if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
+            snapDialToMonth(1, timelinePlayedOnce);
           } else if (e.key === "ArrowLeft") {
             e.preventDefault();
-            applyDialProfile(activeProfile - 1, timelinePlayedOnce);
+            snapDialToMonth(-1, timelinePlayedOnce);
           }
         });
       }
 
       /* ======================================================================
-         3. 3D SWIPEABLE LANTERNS WITH SEPARATE DELAYED TAIL PHYSICS
+         3. SMOOTH VERLET ROPE PHYSICS FOR 3D LANTERNS + BENDING SILK TAILS
+            (Inspired by Störmer-Verlet distance-constrained rope solvers)
          ====================================================================== */
-      const lanternEls = Array.from(document.querySelectorAll(".lantern-item"));
-      const lanternStates = lanternEls.map((el, i) => ({
-        el,
-        rig: el.querySelector(".lantern-rig"),
-        tail: el.querySelector(".lantern-tail"),
-        angle: (i - 1) * 1.6,
-        vel: 0,
-        tailAngle: (i - 1) * 1.2,
-        tailVel: 0,
-        dragging: false,
-        lastX: 0
-      }));
+      class VerletNode {
+        constructor(x, y, pinned) {
+          this.x = x;
+          this.y = y;
+          this.oldX = x;
+          this.oldY = y;
+          this.pinned = !!pinned;
+        }
+      }
 
-      lanternStates.forEach((st) => {
-        st.el.addEventListener("pointerdown", (e) => {
-          st.dragging = true;
-          st.lastX = e.clientX;
-          st.el.setPointerCapture(e.pointerId);
-        });
-        st.el.addEventListener("pointermove", (e) => {
-          if (!st.dragging) return;
-          const dx = e.clientX - st.lastX;
-          st.lastX = e.clientX;
-          // Swipe direction swings the lantern naturally
-          st.vel += -dx * 0.14;
-          st.angle = Math.max(-24, Math.min(24, st.angle - dx * 0.12));
-        });
-        const release = () => { st.dragging = false; };
-        st.el.addEventListener("pointerup", release);
-        st.el.addEventListener("pointercancel", release);
-      });
+      class LanternRopeSim {
+        constructor(el, idx) {
+          this.el = el;
+          this.idx = idx;
+          this.rig = el.querySelector(".lantern-rig");
+          this.canvas = el.querySelector(".lantern-tail-canvas");
+          this.ctx = this.canvas ? this.canvas.getContext("2d") : null;
+          this.tailImg = new Image();
+          this.tailLoaded = false;
+          if (this.canvas && this.canvas.dataset.tailSrc) {
+            this.tailImg.onload = () => { this.tailLoaded = true; };
+            this.tailImg.src = this.canvas.dataset.tailSrc;
+          }
 
-      function nudgeLantern(idx, impulse) {
-        if (lanternStates[idx]) lanternStates[idx].vel += impulse;
+          // Graceful heavy pendulum for lantern body (no elastic rubber band!)
+          this.bodyAngle = (idx - 1) * 0.018;
+          this.bodyVel = 0;
+
+          // 7-node Verlet rope for the silk tail (0 = top collar anchor, 1..6 = flexible tassel)
+          this.segLen = 30;
+          this.nodes = [];
+          for (let i = 0; i < 7; i++) {
+            this.nodes.push(new VerletNode(160, 12 + i * this.segLen, i === 0));
+          }
+          this.dragging = false;
+          this.lastX = 0;
+          this.bindEvents();
+        }
+
+        bindEvents() {
+          this.el.addEventListener("pointerdown", (e) => {
+            this.dragging = true;
+            this.lastX = e.clientX;
+            this.el.setPointerCapture(e.pointerId);
+          });
+          this.el.addEventListener("pointermove", (e) => {
+            if (!this.dragging) return;
+            const dx = e.clientX - this.lastX;
+            this.lastX = e.clientX;
+            // Gentle graceful impulse in swipe direction
+            this.impulse(-dx * 0.0014);
+          });
+          const end = () => { this.dragging = false; };
+          this.el.addEventListener("pointerup", end);
+          this.el.addEventListener("pointercancel", end);
+        }
+
+        impulse(force) {
+          this.bodyVel = Math.max(-0.075, Math.min(0.075, this.bodyVel + force));
+          // Feed subtle delayed lateral momentum into the middle of the silk tail
+          for (let i = 2; i < this.nodes.length; i++) {
+            this.nodes[i].oldX += force * 180 * (i / this.nodes.length);
+          }
+        }
+
+        step(t) {
+          // 1. Slow, graceful gravity pendulum for lantern body (smooth damping, zero bounce)
+          const breeze = Math.sin(t * 0.95 + this.idx * 1.7) * 0.00018;
+          const gravityRestore = -0.014 * Math.sin(this.bodyAngle);
+          this.bodyVel = (this.bodyVel + gravityRestore + breeze) * 0.978;
+          this.bodyAngle = Math.max(-0.32, Math.min(0.32, this.bodyAngle + this.bodyVel));
+
+          if (this.rig) {
+            this.rig.style.setProperty("--sway", (this.bodyAngle * 57.2958).toFixed(2) + "deg");
+          }
+
+          // 2. Stabilized Verlet integration for flexible silk tail
+          const anchorX = 160;
+          const anchorY = 10;
+          this.nodes[0].x = anchorX;
+          this.nodes[0].y = anchorY;
+
+          // Counter-acceleration from lantern body swing pushes the hanging silk tail
+          const tailInertiaX = -this.bodyVel * 145;
+          const tailBreezeX = Math.sin(t * 1.45 + this.idx * 2.1) * 0.14;
+
+          for (let i = 1; i < this.nodes.length; i++) {
+            const n = this.nodes[i];
+            const vx = (n.x - n.oldX) * 0.965;
+            const vy = (n.y - n.oldY) * 0.965;
+            n.oldX = n.x;
+            n.oldY = n.y;
+            n.x += vx + tailInertiaX * (0.14 + i * 0.03) + tailBreezeX;
+            n.y += vy + 1.15; // smooth gravity
+          }
+
+          // 10 constraint solver iterations -> zero rubber-band stretching!
+          for (let iter = 0; iter < 10; iter++) {
+            this.nodes[0].x = anchorX;
+            this.nodes[0].y = anchorY;
+            for (let i = 0; i < this.nodes.length - 1; i++) {
+              const a = this.nodes[i];
+              const b = this.nodes[i + 1];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy) || 0.0001;
+              const diff = (dist - this.segLen) / dist;
+              if (a.pinned) {
+                b.x -= dx * diff;
+                b.y -= dy * diff;
+              } else {
+                a.x += dx * diff * 0.5;
+                a.y += dy * diff * 0.5;
+                b.x -= dx * diff * 0.5;
+                b.y -= dy * diff * 0.5;
+              }
+            }
+          }
+
+          this.renderTail();
+        }
+
+        renderTail() {
+          if (!this.ctx || !this.tailLoaded) return;
+          const ctx = this.ctx;
+          const cw = this.canvas.width;
+          const ch = this.canvas.height;
+          ctx.clearRect(0, 0, cw, ch);
+
+          const img = this.tailImg;
+          const totalRopeH = (this.nodes.length - 1) * this.segLen;
+          const drawScale = totalRopeH / img.naturalHeight;
+          const drawW = img.naturalWidth * drawScale;
+          const slices = 24;
+          const srcSliceH = img.naturalHeight / slices;
+
+          for (let s = 0; s < slices; s++) {
+            const u = s / slices;
+            const uNext = (s + 1) / slices;
+            const f = u * (this.nodes.length - 1);
+            const fNext = uNext * (this.nodes.length - 1);
+            const i0 = Math.min(this.nodes.length - 2, Math.floor(f));
+            const i1 = Math.min(this.nodes.length - 2, Math.floor(fNext));
+            const t0 = f - i0;
+            const t1 = fNext - i1;
+
+            const x0 = this.nodes[i0].x + (this.nodes[i0 + 1].x - this.nodes[i0].x) * t0;
+            const y0 = this.nodes[i0].y + (this.nodes[i0 + 1].y - this.nodes[i0].y) * t0;
+            const x1 = this.nodes[i1].x + (this.nodes[i1 + 1].x - this.nodes[i1].x) * t1;
+            const y1 = this.nodes[i1].y + (this.nodes[i1 + 1].y - this.nodes[i1].y) * t1;
+
+            const segAng = Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2;
+            const dstSliceH = Math.hypot(x1 - x0, y1 - y0) + 1.2;
+
+            ctx.save();
+            ctx.translate(x0, y0);
+            ctx.rotate(segAng);
+            ctx.drawImage(
+              img,
+              0, s * srcSliceH, img.naturalWidth, srcSliceH + 0.5,
+              -drawW / 2, 0, drawW, dstSliceH
+            );
+            ctx.restore();
+          }
+        }
+      }
+
+      const lanternSims = Array.from(document.querySelectorAll(".lantern-item"))
+        .map((el, i) => new LanternRopeSim(el, i));
+
+      function nudgeLantern(idx, force) {
+        if (lanternSims[idx]) lanternSims[idx].impulse(force);
       }
 
       let tClock = 0;
       function tickLanterns() {
         tClock += 0.016;
-        lanternStates.forEach((st, i) => {
-          if (!st.dragging) {
-            // Subtle ambient breeze + pendulum spring
-            const breeze = Math.sin(tClock * 1.3 + i * 1.4) * 0.035;
-            st.vel += (-0.065 * st.angle) + breeze;
-            st.vel *= 0.935;
-            st.angle += st.vel;
-          }
-          // Separate tail follows body with secondary pendulum delay
-          const targetTail = -st.angle * 0.72 - st.vel * 1.9;
-          st.tailVel += (targetTail - st.tailAngle) * 0.11;
-          st.tailVel *= 0.87;
-          st.tailAngle += st.tailVel;
-
-          if (st.rig) st.rig.style.setProperty("--sway", st.angle.toFixed(2) + "deg");
-          if (st.tail) st.tail.style.setProperty("--tail-sway", st.tailAngle.toFixed(2) + "deg");
-        });
+        for (let i = 0; i < lanternSims.length; i++) {
+          lanternSims[i].step(tClock);
+        }
         requestAnimationFrame(tickLanterns);
       }
       requestAnimationFrame(tickLanterns);
@@ -723,13 +878,13 @@
       if (selYou) {
         selYou.addEventListener("change", () => {
           updateLanternBadge(embYou, selYou.value, selYou.value === "Horse");
-          nudgeLantern(0, 4.5);
+          nudgeLantern(0, 0.022);
         });
       }
       if (selPartner) {
         selPartner.addEventListener("change", () => {
           updateLanternBadge(embPartner, selPartner.value, selPartner.value === "Dog");
-          nudgeLantern(1, -4.5);
+          nudgeLantern(1, -0.022);
         });
       }
       if (selDate) {
@@ -739,7 +894,7 @@
           const dayIdx = Math.abs(Math.floor(d.getTime() / 86400000) + 6) % 12;
           const dayAnimal = animals[dayIdx];
           updateLanternBadge(embDate, dayAnimal, false);
-          nudgeLantern(2, 4.5);
+          nudgeLantern(2, 0.022);
         });
       }
 
@@ -754,9 +909,9 @@
           const clashYou = clashes[you] === dayAnimal;
           const clashPartner = clashes[partner] === dayAnimal;
 
-          nudgeLantern(0, 3.2);
-          nudgeLantern(1, -3.6);
-          nudgeLantern(2, 3.2);
+          nudgeLantern(0, 0.018);
+          nudgeLantern(1, -0.02);
+          nudgeLantern(2, 0.018);
 
           out.classList.remove("is-stamp");
           void out.offsetWidth;
