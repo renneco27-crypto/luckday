@@ -656,8 +656,7 @@ a, button {
 }
 
 .feng-container {
-  inline-size: min(100%, 760px);
-  margin-inline: auto;
+  inline-size: 100%;
   overflow: clip;
 }
 
@@ -666,7 +665,7 @@ a, button {
   background:
     radial-gradient(ellipse 300px 110px at 45% 98%, rgba(125, 22, 18, 0.65), transparent 75%),
     var(--bg-dark-card);
-  padding: clamp(32px, 4.5vw, 48px) clamp(20px, 4vw, 48px);
+  padding: clamp(32px, 4.5vw, 48px) max(clamp(20px, 4vw, 56px), calc((100% - 1140px) / 2));
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3vw, 28px);
@@ -769,7 +768,7 @@ a, button {
     radial-gradient(ellipse 300px 95px at 35% 100%, rgba(255, 182, 178, 0.65), transparent 76%),
     var(--bg-white);
   color: var(--text-ink);
-  padding: clamp(32px, 4.5vw, 48px) clamp(20px, 4vw, 48px);
+  padding: clamp(32px, 4.5vw, 48px) max(clamp(20px, 4vw, 56px), calc((100% - 1140px) / 2));
 }
 
 .clash-grid {
@@ -851,7 +850,7 @@ a, button {
   background:
     radial-gradient(ellipse 320px 100px at 72% 100%, rgba(110, 20, 14, 0.62), transparent 76%),
     var(--bg-dark-bot);
-  padding: clamp(32px, 4.5vw, 48px) clamp(20px, 4vw, 48px);
+  padding: clamp(32px, 4.5vw, 48px) max(clamp(20px, 4vw, 56px), calc((100% - 1140px) / 2));
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3vw, 28px);
