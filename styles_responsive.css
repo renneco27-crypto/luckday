@@ -263,16 +263,17 @@ a, button {
 .hero__eyebrow {
   font-family: 'Bebas Neue', sans-serif;
   font-weight: 400;
-  font-size: clamp(26px, min(4vw, 5.6svh), 60px);
-  letter-spacing: 0.02em;
+  font-size: clamp(24px, min(3.4vw, 4.8svh), 52px);
+  letter-spacing: 0.025em;
   line-height: 0.95;
   color: var(--text-eyebrow);
   position: relative;
-  z-index: 4;
+  z-index: 5;
+  margin-block-end: clamp(-10px, -1.2svh, -4px);
   animation: wipeInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-/* Central visual stage: scalable SVG wordmark + sun + HD horse cutout */
+/* Central visual stage: eyebrow standing on H + HUGE wordmark + sun + opaque animated rider */
 .hero__stage {
   position: relative;
   flex: 1 1 0;
@@ -281,6 +282,15 @@ a, button {
   place-items: center;
   inline-size: 100%;
   margin-block: auto;
+}
+
+.hero__wordmark-group {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+  margin-block-start: clamp(-96px, -11svh, -36px);
 }
 
 .hero__sun {
@@ -296,17 +306,14 @@ a, button {
 }
 
 .hero__wordmark {
-  grid-area: 1 / 1;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  z-index: 2;
-  margin-block-start: clamp(-68px, -7svh, -24px);
   font-family: 'Inter', sans-serif;
   font-weight: 900;
-  font-size: clamp(92px, min(22vw, 34svh), 320px);
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  font-size: clamp(118px, min(25.5vw, 43svh), 410px);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
   color: #ffffff;
   user-select: none;
   pointer-events: none;
@@ -315,7 +322,7 @@ a, button {
 .word-letter-clip {
   display: inline-block;
   overflow: hidden;
-  padding-block: 0.04em;
+  padding-block: 0.03em;
   vertical-align: bottom;
 }
 
@@ -330,7 +337,7 @@ a, button {
   z-index: 4;
   display: grid;
   place-items: center;
-  margin-block-start: clamp(82px, 16svh, 185px);
+  margin-block-start: clamp(92px, 18svh, 200px);
 }
 
 .hero__horse {
@@ -339,7 +346,7 @@ a, button {
   max-inline-size: 88vw;
   object-fit: contain;
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
-  transition: filter 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
 .hero__horse.is-swapping {
@@ -347,38 +354,41 @@ a, button {
   transform: scale(0.95);
 }
 
-/* Seamless full-width SVG mountain ribbon flowing behind the dial */
-.hero__hills-svg {
+/* Nano Banana full-width seamless multi-color Chinese mountain & cloud panorama */
+.hero__mountains-img {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   inline-size: 100%;
-  block-size: clamp(130px, 24svh, 250px);
+  block-size: clamp(165px, 34svh, 340px);
+  object-fit: cover;
+  object-position: center bottom;
   pointer-events: none;
   z-index: 3;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
 }
 
-/* Drifting red & cream clouds floating above the mountains */
+/* Subtle drifting accent clouds floating above the mountains */
 .hero__cloud-art {
   position: absolute;
   block-size: auto;
   pointer-events: none;
   z-index: 3;
+  opacity: 0.92;
 }
 
 .hero__cloud-art--left {
   inset-inline-start: -16px;
-  inset-block-end: clamp(110px, 20svh, 220px);
-  inline-size: clamp(180px, 34vw, 560px);
+  inset-block-end: clamp(135px, 26svh, 270px);
+  inline-size: clamp(150px, 28vw, 440px);
   animation: cloudDriftLeft 6.5s ease-in-out infinite alternate;
 }
 
 .hero__cloud-art--right {
   inset-inline-end: -16px;
-  inset-block-end: clamp(105px, 19svh, 210px);
-  inline-size: clamp(170px, 32vw, 520px);
+  inset-block-end: clamp(130px, 25svh, 260px);
+  inline-size: clamp(145px, 26vw, 420px);
   animation: cloudDriftRight 7.8s ease-in-out infinite alternate;
 }
 
@@ -562,19 +572,62 @@ a, button {
 }
 
 .why-art-col {
+  position: relative;
   display: flex;
   align-items: stretch;
   justify-content: flex-end;
   background: var(--bg-why);
+  min-block-size: clamp(340px, 60svh, 620px);
 }
 
-.why-art-img {
+.why-slant-stage {
+  position: relative;
   inline-size: 100%;
   block-size: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #efefef;
+  clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 2% 100%);
+  transform-origin: 50% 0%;
+  will-change: transform, clip-path;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+}
+
+.why-slant-sun {
+  grid-area: 1 / 1;
+  inline-size: clamp(210px, 32vw, 390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold-sun);
+  margin-inline-start: 10%;
+  margin-block-end: 6%;
+  z-index: 1;
+}
+
+.why-slant-rider {
+  grid-area: 1 / 1;
+  inline-size: clamp(260px, 40vw, 480px);
+  block-size: auto;
+  max-block-size: 74%;
+  object-fit: contain;
+  margin-inline-start: 8%;
+  z-index: 3;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.why-slant-hills {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: 100%;
+  block-size: 30%;
   object-fit: cover;
-  object-position: left center;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 98%);
+  object-position: center bottom;
+  z-index: 2;
+  pointer-events: none;
 }
 
 /* 3-Step Timeline in normal flow below the split grid */
@@ -788,6 +841,7 @@ a, button {
   display: flex;
   flex-direction: column;
   gap: clamp(20px, 3vw, 28px);
+  will-change: transform, opacity;
 }
 
 .feng-h1 {
@@ -801,9 +855,9 @@ a, button {
 
 .feng-top-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.05fr) minmax(0, 0.72fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 0.65fr);
   align-items: center;
-  gap: clamp(16px, 2.5vw, 24px);
+  gap: clamp(8px, 1.5vw, 16px);
 }
 
 .feng-info {
@@ -858,20 +912,30 @@ a, button {
 
 .feng-compass-box {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-start;
+  align-self: start;
+  margin-block-start: clamp(-36px, -3.5vw, -12px);
+  position: relative;
+  z-index: 2;
 }
 
 .feng-compass-img {
   inline-size: 100%;
-  max-inline-size: 245px;
+  max-inline-size: 255px;
   block-size: auto;
   filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
 }
 
 .feng-silk-box {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: flex-end;
+  align-self: end;
+  margin-inline-start: clamp(-34px, -3vw, -14px);
+  margin-block-start: clamp(24px, 3vw, 48px);
+  position: relative;
+  z-index: 1;
 }
 
 .feng-silk-img {

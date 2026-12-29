@@ -57,28 +57,19 @@
       </div>
     </header>
 
-    <!-- Seamless full-width mountain ribbon flowing behind the full-circle dial -->
-    <svg class="hero__hills-svg" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Back deep-red rolling hills -->
-      <path d="M-20,108 C140,42 290,152 480,102 C630,62 810,66 960,106 C1130,150 1280,52 1460,96 L1460,260 L-20,260 Z" fill="#c30000" stroke="#180404" stroke-width="2.5"/>
-      <!-- Mid crimson wave -->
-      <path d="M-20,144 C190,104 340,188 550,140 C700,106 840,114 990,148 C1170,188 1310,108 1460,136 L1460,260 L-20,260 Z" fill="#de140a"/>
-      <!-- Front golden-orange ribbon flowing edge-to-edge behind dial -->
-      <path d="M-20,118 C155,74 305,198 515,156 C675,124 795,126 955,160 C1145,200 1295,84 1460,126 L1460,260 L-20,260 Z" fill="#f59b00" stroke="#180404" stroke-width="2.5"/>
-      <!-- Matching black negative-space wave arcs on bottom-left & bottom-right -->
-      <path d="M-20,260 L-20,192 C110,142 245,222 415,260 Z" fill="#000000"/>
-      <path d="M1460,260 L1460,186 C1330,138 1190,220 1025,260 Z" fill="#000000"/>
-    </svg>
+    <!-- Seamless full-width Nano Banana multi-color mountain panorama behind the full-circle dial -->
+    <img class="hero__mountains-img" src="./assets_clean/hero_mountains_full.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
 
     <div class="wrap hero__body">
-      <p class="hero__eyebrow">YOU PICKED THE DATE.</p>
-
       <div class="hero__stage">
         <div class="hero__sun" aria-hidden="true"></div>
         <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
-        <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
+        <div class="hero__wordmark-group">
+          <p class="hero__eyebrow">YOU PICKED THE DATE.</p>
+          <div id="hero-wordmark" class="hero__wordmark" aria-hidden="true"></div>
+        </div>
         <div class="hero__horse-wrap">
           <img id="hero-horse-img" class="hero__horse" src="./assets_clean/anim_horse.webp" alt="Animated lacquer horse with crimson rider" fetchpriority="high">
         </div>
@@ -140,8 +131,12 @@
         </a>
       </div>
 
-      <div class="why-art-col reveal-on-scroll">
-        <img id="why-art-img" class="why-art-img" src="./assets_clean/p2_right_card.png" alt="Fire Horse rider leaping across the golden sun and clouds">
+      <div class="why-art-col">
+        <div id="why-slant-stage" class="why-slant-stage">
+          <div class="why-slant-sun" aria-hidden="true"></div>
+          <img id="why-horse-anim" class="why-slant-rider" src="./assets_clean/anim_horse.webp" alt="Animated zodiac rider over golden sun">
+          <img class="why-slant-hills" src="./assets_clean/hero_mountains_full.png" alt="" aria-hidden="true">
+        </div>
       </div>
     </div>
 
@@ -511,6 +506,7 @@
 
       const wordmarkEl = document.getElementById("hero-wordmark");
       const heroHorse = document.getElementById("hero-horse-img");
+      const whyHorseAnim = document.getElementById("why-horse-anim");
       const heroCaption = document.getElementById("hero-caption-text");
       const dialViewport = document.getElementById("hero-dial-viewport");
       const dialWheel = document.getElementById("hero-dial-wheel");
@@ -523,6 +519,7 @@
       const tlSub0 = document.getElementById("tl-sub-0");
       const tlDate2 = document.getElementById("tl-date-2");
       const tlSub2 = document.getElementById("tl-sub-2");
+      let swapTimer = null;
 
       function renderWordmark(word) {
         if (!wordmarkEl) return;
@@ -605,13 +602,20 @@
           const p = animalProfiles[nextAnimal];
           if (heroCaption) heroCaption.innerHTML = p.heroCaption;
           renderWordmark(p.animal);
-          if (heroHorse) {
-            heroHorse.classList.add("is-swapping");
-            setTimeout(() => {
+
+          // Cancel any in-flight swap timer so the video ALWAYS matches the active wordmark!
+          if (swapTimer) clearTimeout(swapTimer);
+          if (heroHorse) heroHorse.classList.add("is-swapping");
+          swapTimer = setTimeout(() => {
+            if (heroHorse) {
               heroHorse.src = p.animSrc;
               heroHorse.classList.remove("is-swapping");
-            }, 150);
-          }
+            }
+            if (whyHorseAnim) {
+              whyHorseAnim.src = p.animSrc;
+            }
+          }, 110);
+
           if (whyTitle) whyTitle.innerHTML = p.whyTitle;
           if (whySubtitle) whySubtitle.textContent = p.whySubtitle;
           if (whyBody) whyBody.innerHTML = p.whyBody;
@@ -653,7 +657,6 @@
           dialWheel.classList.remove("is-dragging");
           const dx = e.clientX - startX;
           if (!moved) {
-            // Single click advances smoothly to next month (FEB -> MAR -> APR...)
             snapDialToMonth(1, timelinePlayedOnce);
           } else {
             const liveAngle = startAngle + dx * 0.42;
@@ -677,8 +680,9 @@
       }
 
       /* ======================================================================
-         3. SMOOTH VERLET ROPE PHYSICS FOR 3D LANTERNS + BENDING SILK TAILS
-            (Inspired by Störmer-Verlet distance-constrained rope solvers)
+         3. FINGER-TRACKING 3D LANTERNS + VERLET ROPE BENDING SILK TAILS
+            - Follows your finger directly while dragging (zero auto-360!)
+            - Smooth gravity pendulum + Verlet silk tail on release
          ====================================================================== */
       class VerletNode {
         constructor(x, y, pinned) {
@@ -704,33 +708,46 @@
             this.tailImg.src = this.canvas.dataset.tailSrc;
           }
 
-          // Graceful heavy pendulum for lantern body (no elastic rubber band!)
-          this.bodyAngle = (idx - 1) * 0.018;
+          this.bodyAngle = (idx - 1) * 0.015;
           this.bodyVel = 0;
 
-          // 7-node Verlet rope for the silk tail (0 = top collar anchor, 1..6 = flexible tassel)
+          // 7-node Verlet rope for flexible curved silk tail
           this.segLen = 30;
           this.nodes = [];
           for (let i = 0; i < 7; i++) {
             this.nodes.push(new VerletNode(160, 12 + i * this.segLen, i === 0));
           }
           this.dragging = false;
-          this.lastX = 0;
+          this.lastAngle = 0;
+          this.pivotX = 0;
+          this.pivotY = 0;
           this.bindEvents();
+        }
+
+        pointerToAngle(clientX, clientY) {
+          const dx = clientX - this.pivotX;
+          const dy = Math.max(12, clientY - this.pivotY);
+          // Angle around top anchor: dragging right tilts lantern right (-deg in CSS rotateZ)
+          return Math.atan2(-dx, dy);
         }
 
         bindEvents() {
           this.el.addEventListener("pointerdown", (e) => {
+            const rect = this.rig.getBoundingClientRect();
+            this.pivotX = rect.left + rect.width * 0.5;
+            this.pivotY = rect.top;
             this.dragging = true;
-            this.lastX = e.clientX;
+            this.lastAngle = this.bodyAngle;
+            this.bodyVel = 0;
             this.el.setPointerCapture(e.pointerId);
           });
           this.el.addEventListener("pointermove", (e) => {
             if (!this.dragging) return;
-            const dx = e.clientX - this.lastX;
-            this.lastX = e.clientX;
-            // Responsive swipe lets you sway gracefully up to 180° or spin a full 360°
-            this.impulse(-dx * 0.0042);
+            const target = this.pointerToAngle(e.clientX, e.clientY);
+            // Smoothly follow the user's finger directly without spinning out of control
+            const prev = this.bodyAngle;
+            this.bodyAngle += (target - this.bodyAngle) * 0.45;
+            this.bodyVel = Math.max(-0.14, Math.min(0.14, (this.bodyAngle - prev) * 0.7));
           });
           const end = () => { this.dragging = false; };
           this.el.addEventListener("pointerup", end);
@@ -738,48 +755,43 @@
         }
 
         impulse(force) {
-          this.bodyVel = Math.max(-0.34, Math.min(0.34, this.bodyVel + force));
+          this.bodyVel = Math.max(-0.16, Math.min(0.16, this.bodyVel + force));
           for (let i = 2; i < this.nodes.length; i++) {
-            this.nodes[i].oldX += force * 165 * (i / this.nodes.length);
+            this.nodes[i].oldX += force * 140 * (i / this.nodes.length);
           }
         }
 
         step(t) {
-          // True 360° free pendulum gravity (no hard angle clamp!)
-          const breeze = Math.sin(t * 0.95 + this.idx * 1.7) * 0.00018;
-          const gravityRestore = -0.013 * Math.sin(this.bodyAngle);
-          this.bodyVel = (this.bodyVel + gravityRestore + breeze) * 0.985;
-          this.bodyAngle += this.bodyVel;
-          // Keep angle normalized neatly when resting near 0
-          if (Math.abs(this.bodyVel) < 0.001 && Math.abs(Math.sin(this.bodyAngle)) < 0.002) {
-            this.bodyAngle = Math.round(this.bodyAngle / (Math.PI * 2)) * (Math.PI * 2);
+          if (!this.dragging) {
+            const breeze = Math.sin(t * 0.95 + this.idx * 1.7) * 0.00018;
+            const gravityRestore = -0.014 * Math.sin(this.bodyAngle);
+            this.bodyVel = (this.bodyVel + gravityRestore + breeze) * 0.976;
+            this.bodyAngle += this.bodyVel;
           }
 
           if (this.rig) {
             this.rig.style.setProperty("--sway", (this.bodyAngle * 57.2958).toFixed(2) + "deg");
           }
 
-          // 2. Stabilized Verlet integration for flexible silk tail
+          // Stabilized Verlet integration for flexible silk tail
           const anchorX = 160;
           const anchorY = 10;
           this.nodes[0].x = anchorX;
           this.nodes[0].y = anchorY;
 
-          // Counter-acceleration from lantern body swing pushes the hanging silk tail
-          const tailInertiaX = -this.bodyVel * 145;
+          const tailInertiaX = -this.bodyVel * 140;
           const tailBreezeX = Math.sin(t * 1.45 + this.idx * 2.1) * 0.14;
 
           for (let i = 1; i < this.nodes.length; i++) {
             const n = this.nodes[i];
-            const vx = (n.x - n.oldX) * 0.965;
-            const vy = (n.y - n.oldY) * 0.965;
+            const vx = (n.x - n.oldX) * 0.962;
+            const vy = (n.y - n.oldY) * 0.962;
             n.oldX = n.x;
             n.oldY = n.y;
             n.x += vx + tailInertiaX * (0.14 + i * 0.03) + tailBreezeX;
-            n.y += vy + 1.15; // smooth gravity
+            n.y += vy + 1.15;
           }
 
-          // 10 constraint solver iterations -> zero rubber-band stretching!
           for (let iter = 0; iter < 10; iter++) {
             this.nodes[0].x = anchorX;
             this.nodes[0].y = anchorY;
@@ -942,25 +954,60 @@
       }
 
       /* ======================================================================
-         5. SCROLL-DRIVEN COMPASS ROTATION & SCROLL REVEALS
+         5. SCROLL-DRIVEN MORPHS:
+            - Dial inverts downward & spreads evenly into Panel 2's slanted white plane
+            - Panel 4 ("What is feng shui?") glides in right-to-left on scroll
+            - Compass rotates smoothly on scroll
          ====================================================================== */
       const compassImg = document.querySelector(".feng-compass-img");
-      if (compassImg) {
-        let ticking = false;
-        window.addEventListener("scroll", () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            const rect = compassImg.getBoundingClientRect();
-            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-            const deg = (progress - 0.5) * 90;
-            compassImg.style.transform = `rotate(${deg.toFixed(1)}deg)`;
-            ticking = false;
-          });
-        }, { passive: true });
+      const whySlantStage = document.getElementById("why-slant-stage");
+      const fengTopSection = document.getElementById("feng-shui");
+
+      let scrollTicking = false;
+      function updateScrollEffects() {
+        const vh = window.innerHeight || 800;
+
+        // A) Dial -> Panel 2 slanted white plane invert & spread morph
+        if (whySlantStage) {
+          const r = whySlantStage.getBoundingClientRect();
+          // p = 0 when entering from bottom, 1 when settled in view
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
+          const scaleX = 0.52 + 0.48 * p;
+          const scaleY = 0.36 + 0.64 * p;
+          const radTop = Math.round((1 - p) * 180);
+          whySlantStage.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+          whySlantStage.style.borderRadius = `0 0 ${radTop}px ${radTop}px`;
+        }
+
+        // B) Panel 4 ("What is feng shui?") right-to-left glide-in on scroll
+        if (fengTopSection) {
+          const r = fengTopSection.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.62)));
+          const tx = (1 - p) * 90;
+          fengTopSection.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+          fengTopSection.style.opacity = (0.25 + 0.75 * p).toFixed(3);
+        }
+
+        // C) Compass rotation
+        if (compassImg) {
+          const rect = compassImg.getBoundingClientRect();
+          const progress = (vh - rect.top) / (vh + rect.height);
+          const deg = (progress - 0.5) * 90;
+          compassImg.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+        }
+
+        scrollTicking = false;
       }
 
-      const revealEls = document.querySelectorAll(".reveal-on-scroll, .feng-top-grid, .clash-grid, .occasion-row");
+      window.addEventListener("scroll", () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      }, { passive: true });
+      updateScrollEffects();
+
+      const revealEls = document.querySelectorAll(".reveal-on-scroll, .clash-grid, .occasion-row");
       if ("IntersectionObserver" in window) {
         const revObs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
