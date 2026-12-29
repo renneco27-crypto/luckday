@@ -57,19 +57,20 @@
       </div>
     </header>
 
-    <!-- Tall, wavy traced Chinese mountain hills matching original commit silhouette & flowing behind dial -->
+    <!-- Stacked inverted-U Chinese mountains: 3 stacked peaks on left, 2 stacked peaks on right, seamless behind dial -->
     <svg class="hero__hills-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
-      <!-- Tall sweeping left & right crimson mountain peaks flowing continuously behind the dial -->
-      <path d="M-20,175 C110,60 250,240 460,210 C610,188 730,255 910,225 C1110,192 1260,82 1460,160 L1460,420 L-20,420 Z" fill="#c30000" stroke="#180404" stroke-width="3"/>
-      <!-- Mid bright red ridge -->
-      <path d="M-20,235 C150,150 310,300 540,265 C710,240 830,275 1010,252 C1190,228 1310,138 1460,205 L1460,420 L-20,420 Z" fill="#e2160c" stroke="#180404" stroke-width="2.5"/>
-      <!-- Tall sweeping golden-orange ribbon crest (left high arch + right high sweep) -->
-      <path d="M-20,155 C130,98 280,315 510,278 C680,250 810,268 985,290 C1165,312 1295,120 1460,188 L1460,420 L-20,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
-      <!-- Warm yellow foreground crest -->
-      <path d="M-20,290 C190,215 370,350 610,315 C780,290 930,310 1120,335 C1270,355 1365,245 1460,282 L1460,420 L-20,420 Z" fill="#ffb818"/>
-      <!-- Dramatic tall black negative-space mountain curves on bottom-left & bottom-right -->
-      <path d="M-20,420 L-20,275 C115,212 250,342 430,420 Z" fill="#000000"/>
-      <path d="M1460,420 L1460,270 C1325,208 1185,340 1010,420 Z" fill="#000000"/>
+      <!-- Left Mountain 1 (tall back crimson inverted-U) + Right Mountain 1 (tall back crimson inverted-U) -->
+      <path d="M-40,420 L-40,140 Q95,-10 250,185 Q390,340 530,275 L920,275 Q1060,335 1190,155 Q1320,-15 1480,145 L1480,420 Z" fill="#b80806" stroke="#180404" stroke-width="3"/>
+      <!-- Left Mountain 2 (mid scarlet inverted-U) + Right Mountain 2 (mid scarlet/orange inverted-U) -->
+      <path d="M-40,420 L-40,210 Q180,55 375,230 Q495,335 615,295 L830,295 Q965,330 1105,190 Q1265,40 1480,220 L1480,420 Z" fill="#e21c0e" stroke="#180404" stroke-width="2.5"/>
+      <!-- Left Mountain 3 (front golden-orange inverted-U stepping toward dial) + Right foreground golden-orange inverted-U -->
+      <path d="M-40,420 L-40,235 Q255,115 475,265 Q610,355 720,295 Q830,355 975,255 Q1190,110 1480,255 L1480,420 Z" fill="#f59b00" stroke="#180404" stroke-width="3"/>
+      <!-- Warm yellow inner glow ridge behind the dial -->
+      <path d="M-40,420 L-40,305 Q310,215 555,320 Q720,380 885,320 Q1145,215 1480,315 L1480,420 Z" fill="#ffbe18"/>
+      <!-- Enlarged bottom-left black inverted-U mountain (caption text sits 100% INSIDE it) -->
+      <path d="M-40,420 L-40,185 Q135,105 320,225 Q435,300 495,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
+      <!-- Matching bottom-right black inverted-U mountain -->
+      <path d="M1480,420 L1480,235 Q1320,160 1165,280 Q1075,350 1020,420 Z" fill="#000000" stroke="#180404" stroke-width="2.5"/>
     </svg>
     <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">

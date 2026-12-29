@@ -381,16 +381,16 @@ a, button {
 }
 
 .hero__cloud-art--left {
-  inset-inline-start: -16px;
-  inset-block-end: clamp(118px, 22svh, 230px);
-  inline-size: clamp(145px, 26vw, 410px);
+  inset-inline-start: -14px;
+  inset-block-end: clamp(230px, 45svh, 440px);
+  inline-size: clamp(145px, 24vw, 370px);
   animation: cloudDriftLeft 6.5s ease-in-out infinite alternate;
 }
 
 .hero__cloud-art--right {
-  inset-inline-end: -16px;
-  inset-block-end: clamp(114px, 21svh, 220px);
-  inline-size: clamp(140px, 25vw, 390px);
+  inset-inline-end: -14px;
+  inset-block-end: clamp(235px, 46svh, 450px);
+  inline-size: clamp(140px, 23vw, 355px);
   animation: cloudDriftRight 7.8s ease-in-out infinite alternate;
 }
 
@@ -617,9 +617,10 @@ a, button {
   place-items: center;
   overflow: hidden;
   background: #efefef;
-  clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 2% 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  clip-path: polygon(
+    22% 0%, 100% 0%, 100% 91%,
+    88% 95%, 74% 90%, 58% 96%, 40% 91%, 22% 96%, 4% 92%
+  );
 }
 
 .why-slant-sun {
