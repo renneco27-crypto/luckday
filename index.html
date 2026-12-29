@@ -65,21 +65,26 @@
 
       <div class="hero__stage">
         <div class="hero__sun" aria-hidden="true"></div>
-        <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
+        <h1 class="sr-only" id="hero-sr-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">HORSE — Year of the Fire Horse</h1>
         <svg class="hero__wordmark-svg" viewBox="0 0 1200 320" role="img" aria-label="HORSE">
-          <text x="600" y="275" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" paint-order="stroke fill" font-family="'Inter', sans-serif" font-weight="900" font-size="338" letter-spacing="-14">HORSE</text>
+          <text id="hero-wordmark-text" x="600" y="275" text-anchor="middle" fill="#ffffff" stroke="#ffffff" stroke-width="6" paint-order="stroke fill" font-family="'Inter', sans-serif" font-weight="900" font-size="338" letter-spacing="-14">HORSE</text>
         </svg>
-        <img class="hero__horse" src="./assets_clean/horse_rider_hd.png" alt="Black-and-gold lacquer horse with crimson rider galloping" fetchpriority="high">
+        <div class="hero__horse-wrap">
+          <img id="hero-horse-img" class="hero__horse" src="./assets_clean/horse_rider_hd.png" alt="Black-and-gold lacquer horse with crimson rider galloping" fetchpriority="high">
+        </div>
       </div>
 
       <div class="hero__bottom">
         <div class="hero__caption">
-          <p>Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.</p>
+          <p id="hero-caption-text">Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.</p>
           <span class="hero__dash" aria-hidden="true"></span>
         </div>
 
         <div class="hero__dial-wrap">
-          <img class="hero__dial" src="./assets_clean/p1_dial.png" alt="Almanac date dial set to February — Pick your date">
+          <div id="hero-dial-stage" class="hero__dial-stage" role="slider" tabindex="0" aria-label="Spin almanac dial to switch zodiac animal" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+            <span id="hero-dial-badge" class="hero__dial-badge">FEB · HORSE (SPIN)</span>
+            <img id="hero-dial-img" class="hero__dial" src="./assets_clean/p1_dial.png" alt="Almanac date dial — drag or click to spin" draggable="false">
+          </div>
         </div>
 
         <div class="hero__cta-col">
@@ -98,10 +103,10 @@
        ================================================================== -->
   <section id="why-horse" class="why-section" aria-label="Why a horse?">
     <div class="why-grid">
-      <div class="why-copy">
-        <h2 class="why-title">WHY A<br>HORSE?</h2>
-        <p class="why-subtitle">YEAR OF THE FIRE HORSE.</p>
-        <p class="why-body">
+      <div class="why-copy reveal-on-scroll">
+        <h2 id="why-title" class="why-title">WHY A<br>HORSE?</h2>
+        <p id="why-subtitle" class="why-subtitle">YEAR OF THE FIRE HORSE.</p>
+        <p id="why-body" class="why-body">
           17 February 2026 to 5 February 2027.<br>
           Fire and Horse meet once every 60 years.<br>
           Next comes the Goat.
@@ -112,26 +117,26 @@
         </a>
       </div>
 
-      <div class="why-art-col">
-        <img class="why-art-img" src="./assets_clean/p2_right_card.png" alt="Fire Horse rider leaping across the golden sun and clouds">
+      <div class="why-art-col reveal-on-scroll">
+        <img id="why-art-img" class="why-art-img" src="./assets_clean/p2_right_card.png" alt="Fire Horse rider leaping across the golden sun and clouds">
       </div>
     </div>
 
     <div class="timeline-band">
-      <div class="timeline-track" role="list" aria-label="Fire Horse timeline">
-        <div class="tl-item" role="listitem">
+      <div id="timeline-track" class="timeline-track" role="list" aria-label="Zodiac timeline">
+        <div class="tl-item" data-tl="0" role="listitem">
           <span class="tl-dot tl-dot--red" aria-hidden="true"></span>
-          <p class="tl-date">17 Feb 2026</p>
-          <p class="tl-sub">Fire Horse begins</p>
+          <p id="tl-date-0" class="tl-date">17 Feb 2026</p>
+          <p id="tl-sub-0" class="tl-sub" data-full-text="Fire Horse begins"></p>
         </div>
-        <div class="tl-item tl-item--mid" role="listitem">
+        <div class="tl-item tl-item--mid" data-tl="1" role="listitem">
           <span class="tl-dot tl-dot--gold" aria-hidden="true"></span>
-          <p class="tl-date">Today</p>
+          <p id="tl-date-1" class="tl-date">Today</p>
         </div>
-        <div class="tl-item tl-item--end" role="listitem">
+        <div class="tl-item tl-item--end" data-tl="2" role="listitem">
           <span class="tl-dot tl-dot--deep" aria-hidden="true"></span>
-          <p class="tl-date">6 Feb 2027</p>
-          <p class="tl-sub">Goat begins</p>
+          <p id="tl-date-2" class="tl-date">6 Feb 2027</p>
+          <p id="tl-sub-2" class="tl-sub" data-full-text="Goat begins"></p>
         </div>
       </div>
     </div>
@@ -143,18 +148,45 @@
   <section id="checker" class="checker-section" aria-label="Check your date">
     <div class="wrap">
       <div class="lantern-row">
-        <div class="lantern-item">
-          <img src="./assets_clean/p3_lantern_left.png" alt="Red silk lantern with gold Horse inlay">
+        <div class="lantern-item" data-lantern="you" title="Swipe to sway lantern">
+          <div class="lantern-rig">
+            <div class="lantern-body-wrap">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_left_body.png" alt="Red silk lantern with gold Horse inlay" draggable="false">
+              <div id="emblem-you" class="lantern-emblem" aria-hidden="true">
+                <span class="lantern-emblem__hanzi">馬</span>
+                <span class="lantern-emblem__name">HORSE</span>
+              </div>
+            </div>
+            <img class="lantern-tail" src="./assets_clean/p3_lantern_left_tail.png" alt="" aria-hidden="true" draggable="false">
+          </div>
         </div>
-        <div class="lantern-item">
-          <img src="./assets_clean/p3_lantern_center.png" alt="Red silk lantern with gold Dog inlay">
+        <div class="lantern-item" data-lantern="partner" title="Swipe to sway lantern">
+          <div class="lantern-rig">
+            <div class="lantern-body-wrap">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_center_body.png" alt="Red silk lantern with gold Dog inlay" draggable="false">
+              <div id="emblem-partner" class="lantern-emblem" aria-hidden="true">
+                <span class="lantern-emblem__hanzi">狗</span>
+                <span class="lantern-emblem__name">DOG</span>
+              </div>
+            </div>
+            <img class="lantern-tail" src="./assets_clean/p3_lantern_center_tail.png" alt="" aria-hidden="true" draggable="false">
+          </div>
         </div>
-        <div class="lantern-item">
-          <img src="./assets_clean/p3_lantern_right.png" alt="Red silk lantern with gold Crescent Moon inlay">
+        <div class="lantern-item" data-lantern="date" title="Swipe to sway lantern">
+          <div class="lantern-rig">
+            <div class="lantern-body-wrap">
+              <img class="lantern-body-img" src="./assets_clean/p3_lantern_right_body.png" alt="Red silk lantern with gold Crescent Moon inlay" draggable="false">
+              <div id="emblem-date" class="lantern-emblem" aria-hidden="true">
+                <span class="lantern-emblem__hanzi">月</span>
+                <span class="lantern-emblem__name">FEB 14</span>
+              </div>
+            </div>
+            <img class="lantern-tail" src="./assets_clean/p3_lantern_right_tail.png" alt="" aria-hidden="true" draggable="false">
+          </div>
         </div>
       </div>
 
-      <div class="checker-content">
+      <div class="checker-content reveal-on-scroll">
         <h2 class="checker-title">CHECK YOUR DATE</h2>
 
         <div class="checker-controls" role="group" aria-label="Choose animals and date">
@@ -355,6 +387,11 @@
   <script>
     (function () {
       const animals = ["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
+      const hanziMap = {
+        Rat: "鼠", Ox: "牛", Tiger: "虎", Rabbit: "兔",
+        Dragon: "龍", Snake: "蛇", Horse: "馬", Goat: "羊",
+        Monkey: "猴", Rooster: "雞", Dog: "狗", Pig: "豬"
+      };
       const clashes = {
         Rat: "Horse", Horse: "Rat",
         Ox: "Goat", Goat: "Ox",
@@ -364,43 +401,425 @@
         Snake: "Pig", Pig: "Snake"
       };
 
+      /* ======================================================================
+         1. HERO SPINNABLE DIAL + 4 MOCK ZODIAC ANIMALS (SYNCED WITH PANEL 2)
+         ====================================================================== */
+      const dialProfiles = [
+        {
+          animal: "HORSE",
+          month: "FEB",
+          angle: 0,
+          heroCaption: "Year of the Fire Horse.<br>The Goat arrives 6 Feb 2027.",
+          whyTitle: "WHY A<br>HORSE?",
+          whySubtitle: "YEAR OF THE FIRE HORSE.",
+          whyBody: "17 February 2026 to 5 February 2027.<br>Fire and Horse meet once every 60 years.<br>Next comes the Goat.",
+          tlDate0: "17 Feb 2026",
+          tlSub0: "Fire Horse begins",
+          tlDate2: "6 Feb 2027",
+          tlSub2: "Goat begins",
+          horseFilter: "drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+        },
+        {
+          animal: "DOG",
+          month: "OCT",
+          angle: -18,
+          heroCaption: "Year of the Earth Dog.<br>Steady harmony for lasting vows.",
+          whyTitle: "WHY A<br>DOG?",
+          whySubtitle: "YEAR OF THE EARTH DOG.",
+          whyBody: "Loyal, grounded, and fiercely protective.<br>Dog energy anchors weddings, homes, and contracts.<br>Pairs naturally with Horse and Tiger.",
+          tlDate0: "8 Feb 2030",
+          tlSub0: "Earth Dog begins",
+          tlDate2: "27 Jan 2031",
+          tlSub2: "Pig begins",
+          horseFilter: "hue-rotate(-14deg) saturate(1.18) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+        },
+        {
+          animal: "RAT",
+          month: "DEC",
+          angle: 18,
+          heroCaption: "Year of the Metal Rat.<br>Opposite Horse on the 12-branch wheel.",
+          whyTitle: "WHY A<br>RAT?",
+          whySubtitle: "YEAR OF THE METAL RAT.",
+          whyBody: "Quick-witted, sharp, and resourceful.<br>Rat sits directly opposite Horse on the compass.<br>Check clash days before major launches.",
+          tlDate0: "23 Jan 2032",
+          tlSub0: "Metal Rat begins",
+          tlDate2: "10 Feb 2033",
+          tlSub2: "Ox begins",
+          horseFilter: "hue-rotate(16deg) contrast(1.08) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+        },
+        {
+          animal: "GOAT",
+          month: "JUN",
+          angle: -34,
+          heroCaption: "Year of the Fire Goat.<br>Arrives right after the Fire Horse.",
+          whyTitle: "WHY A<br>GOAT?",
+          whySubtitle: "YEAR OF THE FIRE GOAT.",
+          whyBody: "6 February 2027 to 25 January 2028.<br>Warm, artistic, and deeply harmonious.<br>A favoured year for family milestones.",
+          tlDate0: "6 Feb 2027",
+          tlSub0: "Fire Goat begins",
+          tlDate2: "26 Jan 2028",
+          tlSub2: "Monkey begins",
+          horseFilter: "hue-rotate(8deg) brightness(1.06) drop-shadow(0 10px 22px rgba(0,0,0,0.45))"
+        }
+      ];
+
+      let activeProfile = 0;
+      const wordmarkText = document.getElementById("hero-wordmark-text");
+      const heroHorse = document.getElementById("hero-horse-img");
+      const heroCaption = document.getElementById("hero-caption-text");
+      const dialStage = document.getElementById("hero-dial-stage");
+      const dialImg = document.getElementById("hero-dial-img");
+      const dialBadge = document.getElementById("hero-dial-badge");
+      const whyTitle = document.getElementById("why-title");
+      const whySubtitle = document.getElementById("why-subtitle");
+      const whyBody = document.getElementById("why-body");
+      const tlTrack = document.getElementById("timeline-track");
+      const tlItems = tlTrack ? Array.from(tlTrack.querySelectorAll(".tl-item")) : [];
+      const tlDate0 = document.getElementById("tl-date-0");
+      const tlSub0 = document.getElementById("tl-sub-0");
+      const tlDate2 = document.getElementById("tl-date-2");
+      const tlSub2 = document.getElementById("tl-sub-2");
+
+      function renderWordmark(word) {
+        if (!wordmarkText) return;
+        wordmarkText.innerHTML = word.split("").map((ch, idx) =>
+          `<tspan class="word-letter" style="animation-delay:${idx * 65}ms">${ch}</tspan>`
+        ).join("");
+      }
+      renderWordmark("HORSE");
+
+      /* ======================================================================
+         2. TIMELINE ANIMATION:
+            dot 1 expands -> line draws left-to-right -> yellow dot expands ->
+            line finishes -> dot 3 expands -> dates drop down ->
+            subtitles type out WITHOUT blinking cursor
+         ====================================================================== */
+      let tlTimers = [];
+      function clearTimelineTimers() {
+        tlTimers.forEach((id) => clearTimeout(id));
+        tlTimers = [];
+      }
+
+      function typeNoCursor(el, text, charDelay) {
+        if (!el) return;
+        el.textContent = "";
+        for (let i = 0; i < text.length; i++) {
+          tlTimers.push(setTimeout(() => {
+            el.textContent = text.slice(0, i + 1);
+          }, i * charDelay));
+        }
+      }
+
+      function playTimeline() {
+        if (!tlTrack) return;
+        clearTimelineTimers();
+        tlTrack.classList.remove("tl-step-line1", "tl-step-line2");
+        tlItems.forEach((item) => item.classList.remove("is-dot-visible", "is-date-visible"));
+        if (tlSub0) tlSub0.textContent = "";
+        if (tlSub2) tlSub2.textContent = "";
+
+        const sub0Text = tlSub0 ? (tlSub0.dataset.fullText || "Fire Horse begins") : "";
+        const sub2Text = tlSub2 ? (tlSub2.dataset.fullText || "Goat begins") : "";
+
+        // Step 1: First red circle expands outwards
+        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-dot-visible"), 80));
+        // Step 2: Line draws left-to-right to middle
+        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line1"), 360));
+        // Step 3: Yellow middle circle expands outwards
+        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-dot-visible"), 860));
+        // Step 4: Line draws from middle to end
+        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line2"), 1120));
+        // Step 5: Third circle expands outwards
+        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-dot-visible"), 1620));
+        // Step 6: Dates drop down
+        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-date-visible"), 520));
+        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-date-visible"), 1020));
+        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-date-visible"), 1760));
+        // Step 7: Typewriter without blinking cursor
+        tlTimers.push(setTimeout(() => typeNoCursor(tlSub0, sub0Text, 38), 760));
+        tlTimers.push(setTimeout(() => typeNoCursor(tlSub2, sub2Text, 38), 1980));
+      }
+
+      let timelinePlayedOnce = false;
+      if (tlTrack && "IntersectionObserver" in window) {
+        const tlObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !timelinePlayedOnce) {
+              timelinePlayedOnce = true;
+              playTimeline();
+            }
+          });
+        }, { threshold: 0.35 });
+        tlObs.observe(tlTrack);
+      } else {
+        playTimeline();
+      }
+
+      function applyDialProfile(idx, animateTimeline) {
+        activeProfile = ((idx % dialProfiles.length) + dialProfiles.length) % dialProfiles.length;
+        const p = dialProfiles[activeProfile];
+        if (dialStage) dialStage.setAttribute("aria-valuenow", String(activeProfile));
+        if (dialImg) dialImg.style.transform = `rotate(${p.angle}deg)`;
+        if (dialBadge) dialBadge.textContent = `${p.month} · ${p.animal} (SPIN)`;
+        if (heroCaption) heroCaption.innerHTML = p.heroCaption;
+        renderWordmark(p.animal);
+
+        if (heroHorse) {
+          heroHorse.classList.add("is-swapping");
+          setTimeout(() => {
+            heroHorse.style.filter = p.horseFilter;
+            heroHorse.classList.remove("is-swapping");
+          }, 180);
+        }
+
+        if (whyTitle) whyTitle.innerHTML = p.whyTitle;
+        if (whySubtitle) whySubtitle.textContent = p.whySubtitle;
+        if (whyBody) whyBody.innerHTML = p.whyBody;
+        if (tlDate0) tlDate0.textContent = p.tlDate0;
+        if (tlSub0) tlSub0.dataset.fullText = p.tlSub0;
+        if (tlDate2) tlDate2.textContent = p.tlDate2;
+        if (tlSub2) tlSub2.dataset.fullText = p.tlSub2;
+
+        if (animateTimeline) playTimeline();
+      }
+
+      // Pointer drag + click + keyboard support on Hero Dial
+      if (dialStage && dialImg) {
+        let dragging = false;
+        let startX = 0;
+        let baseAngle = 0;
+        let moved = false;
+
+        dialStage.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          moved = false;
+          startX = e.clientX;
+          baseAngle = dialProfiles[activeProfile].angle;
+          dialImg.classList.add("is-dragging");
+          dialStage.setPointerCapture(e.pointerId);
+        });
+
+        dialStage.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          const nextAngle = Math.max(-45, Math.min(45, baseAngle + dx * 0.28));
+          dialImg.style.transform = `rotate(${nextAngle}deg)`;
+        });
+
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          dialImg.classList.remove("is-dragging");
+          const dx = e.clientX - startX;
+          if (!moved) {
+            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
+          } else if (dx > 22) {
+            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
+          } else if (dx < -22) {
+            applyDialProfile(activeProfile - 1, timelinePlayedOnce);
+          } else {
+            applyDialProfile(activeProfile, false);
+          }
+        };
+
+        dialStage.addEventListener("pointerup", endDrag);
+        dialStage.addEventListener("pointercancel", endDrag);
+        dialStage.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            applyDialProfile(activeProfile + 1, timelinePlayedOnce);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            applyDialProfile(activeProfile - 1, timelinePlayedOnce);
+          }
+        });
+      }
+
+      /* ======================================================================
+         3. 3D SWIPEABLE LANTERNS WITH SEPARATE DELAYED TAIL PHYSICS
+         ====================================================================== */
+      const lanternEls = Array.from(document.querySelectorAll(".lantern-item"));
+      const lanternStates = lanternEls.map((el, i) => ({
+        el,
+        rig: el.querySelector(".lantern-rig"),
+        tail: el.querySelector(".lantern-tail"),
+        angle: (i - 1) * 1.6,
+        vel: 0,
+        tailAngle: (i - 1) * 1.2,
+        tailVel: 0,
+        dragging: false,
+        lastX: 0
+      }));
+
+      lanternStates.forEach((st) => {
+        st.el.addEventListener("pointerdown", (e) => {
+          st.dragging = true;
+          st.lastX = e.clientX;
+          st.el.setPointerCapture(e.pointerId);
+        });
+        st.el.addEventListener("pointermove", (e) => {
+          if (!st.dragging) return;
+          const dx = e.clientX - st.lastX;
+          st.lastX = e.clientX;
+          // Swipe direction swings the lantern naturally
+          st.vel += -dx * 0.14;
+          st.angle = Math.max(-24, Math.min(24, st.angle - dx * 0.12));
+        });
+        const release = () => { st.dragging = false; };
+        st.el.addEventListener("pointerup", release);
+        st.el.addEventListener("pointercancel", release);
+      });
+
+      function nudgeLantern(idx, impulse) {
+        if (lanternStates[idx]) lanternStates[idx].vel += impulse;
+      }
+
+      let tClock = 0;
+      function tickLanterns() {
+        tClock += 0.016;
+        lanternStates.forEach((st, i) => {
+          if (!st.dragging) {
+            // Subtle ambient breeze + pendulum spring
+            const breeze = Math.sin(tClock * 1.3 + i * 1.4) * 0.035;
+            st.vel += (-0.065 * st.angle) + breeze;
+            st.vel *= 0.935;
+            st.angle += st.vel;
+          }
+          // Separate tail follows body with secondary pendulum delay
+          const targetTail = -st.angle * 0.72 - st.vel * 1.9;
+          st.tailVel += (targetTail - st.tailAngle) * 0.11;
+          st.tailVel *= 0.87;
+          st.tailAngle += st.tailVel;
+
+          if (st.rig) st.rig.style.setProperty("--sway", st.angle.toFixed(2) + "deg");
+          if (st.tail) st.tail.style.setProperty("--tail-sway", st.tailAngle.toFixed(2) + "deg");
+        });
+        requestAnimationFrame(tickLanterns);
+      }
+      requestAnimationFrame(tickLanterns);
+
+      /* ======================================================================
+         4. CHECKER LOGIC + DYNAMIC LANTERN ICON SWAPS + VERDICT STAMP
+         ====================================================================== */
       const btn = document.getElementById("checker-submit-btn");
       const out = document.getElementById("checker-result");
       const selYou = document.getElementById("sel-you");
       const selPartner = document.getElementById("sel-partner");
       const selDate = document.getElementById("sel-date");
+      const embYou = document.getElementById("emblem-you");
+      const embPartner = document.getElementById("emblem-partner");
+      const embDate = document.getElementById("emblem-date");
 
-      btn.addEventListener("click", () => {
-        const you = selYou.value;
-        const partner = selPartner.value;
-        const raw = selDate.value || "2027-02-14";
-        const d = new Date(raw + "T00:00:00Z");
-        const dayIndex = Math.abs(Math.floor(d.getTime() / 86400000) + 6) % 12;
-        const dayAnimal = animals[dayIndex];
-        const clashYou = clashes[you] === dayAnimal;
-        const clashPartner = clashes[partner] === dayAnimal;
+      function updateLanternBadge(el, animal, isDefault) {
+        if (!el) return;
+        const hz = el.querySelector(".lantern-emblem__hanzi");
+        const nm = el.querySelector(".lantern-emblem__name");
+        if (hz) hz.textContent = hanziMap[animal] || "吉";
+        if (nm) nm.textContent = animal.toUpperCase();
+        el.classList.toggle("is-active", !isDefault);
+      }
 
-        out.classList.add("is-visible");
-        if (clashYou || clashPartner) {
-          out.classList.add("is-clash");
-          const who = clashYou && clashPartner ? "both animals" : (clashYou ? you : partner);
-          out.textContent = `${raw} carries the ${dayAnimal} branch — opposite clash with ${who}. Consider choosing an adjacent clear day.`;
-        } else {
-          out.classList.remove("is-clash");
-          out.textContent = `${raw} carries the ${dayAnimal} branch — clear of clashes for ${you} & ${partner}. A harmonious day for milestones.`;
-        }
-      });
+      if (selYou) {
+        selYou.addEventListener("change", () => {
+          updateLanternBadge(embYou, selYou.value, selYou.value === "Horse");
+          nudgeLantern(0, 4.5);
+        });
+      }
+      if (selPartner) {
+        selPartner.addEventListener("change", () => {
+          updateLanternBadge(embPartner, selPartner.value, selPartner.value === "Dog");
+          nudgeLantern(1, -4.5);
+        });
+      }
+      if (selDate) {
+        selDate.addEventListener("change", () => {
+          const raw = selDate.value || "2027-02-14";
+          const d = new Date(raw + "T00:00:00Z");
+          const dayIdx = Math.abs(Math.floor(d.getTime() / 86400000) + 6) % 12;
+          const dayAnimal = animals[dayIdx];
+          updateLanternBadge(embDate, dayAnimal, false);
+          nudgeLantern(2, 4.5);
+        });
+      }
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const you = selYou.value;
+          const partner = selPartner.value;
+          const raw = selDate.value || "2027-02-14";
+          const d = new Date(raw + "T00:00:00Z");
+          const dayIndex = Math.abs(Math.floor(d.getTime() / 86400000) + 6) % 12;
+          const dayAnimal = animals[dayIndex];
+          const clashYou = clashes[you] === dayAnimal;
+          const clashPartner = clashes[partner] === dayAnimal;
+
+          nudgeLantern(0, 3.2);
+          nudgeLantern(1, -3.6);
+          nudgeLantern(2, 3.2);
+
+          out.classList.remove("is-stamp");
+          void out.offsetWidth;
+          out.classList.add("is-visible", "is-stamp");
+
+          if (clashYou || clashPartner) {
+            out.classList.add("is-clash");
+            const who = clashYou && clashPartner ? "both animals" : (clashYou ? you : partner);
+            out.textContent = `CLASH · ${raw} carries the ${dayAnimal} branch — opposite clash with ${who}. Consider choosing an adjacent clear day.`;
+          } else {
+            out.classList.remove("is-clash");
+            out.textContent = `CLEAR · ${raw} carries the ${dayAnimal} branch — clear of clashes for ${you} & ${partner}. A harmonious day for milestones.`;
+          }
+        });
+      }
+
+      /* ======================================================================
+         5. SCROLL-DRIVEN COMPASS ROTATION & SCROLL REVEALS
+         ====================================================================== */
+      const compassImg = document.querySelector(".feng-compass-img");
+      if (compassImg) {
+        let ticking = false;
+        window.addEventListener("scroll", () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const rect = compassImg.getBoundingClientRect();
+            const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            const deg = (progress - 0.5) * 90;
+            compassImg.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+
+      const revealEls = document.querySelectorAll(".reveal-on-scroll, .feng-top-grid, .clash-grid, .occasion-row");
+      if ("IntersectionObserver" in window) {
+        const revObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealEls.forEach((el) => {
+          el.classList.add("reveal-on-scroll");
+          revObs.observe(el);
+        });
+      }
 
       const form = document.getElementById("newsletter-form");
       const msg = document.getElementById("newsletter-msg");
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("newsletter-email").value.trim();
-        if (email) {
-          msg.textContent = `2027 clear-date alerts queued for ${email}.`;
-          form.reset();
-        }
-      });
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("newsletter-email").value.trim();
+          if (email) {
+            msg.textContent = `2027 clear-date alerts queued for ${email}.`;
+            form.reset();
+          }
+        });
+      }
     })();
   </script>
 </body>
