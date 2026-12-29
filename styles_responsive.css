@@ -269,11 +269,12 @@ a, button {
   color: var(--text-eyebrow);
   position: relative;
   z-index: 5;
+  margin-inline-start: clamp(-215px, -16.5vw, -64px);
   margin-block-end: clamp(-10px, -1.2svh, -4px);
   animation: wipeInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
-/* Central visual stage: eyebrow standing on H + HUGE wordmark + sun + opaque animated rider */
+/* Central visual stage: eyebrow (DATE. on H) + HUGE wordmark + sun + opaque animated rider */
 .hero__stage {
   position: relative;
   flex: 1 1 0;
@@ -354,19 +355,15 @@ a, button {
   transform: scale(0.95);
 }
 
-/* Nano Banana full-width seamless multi-color Chinese mountain & cloud panorama */
-.hero__mountains-img {
+/* Clean, minimal hand-drawn multi-color Chinese mountain waves (50% fewer hills, zero cutout edge) */
+.hero__hills-svg {
   position: absolute;
   inset-inline: 0;
   inset-block-end: 0;
   inline-size: 100%;
-  block-size: clamp(165px, 34svh, 340px);
-  object-fit: cover;
-  object-position: center bottom;
+  block-size: clamp(120px, 23svh, 240px);
   pointer-events: none;
   z-index: 3;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
 }
 
 /* Subtle drifting accent clouds floating above the mountains */
@@ -380,15 +377,15 @@ a, button {
 
 .hero__cloud-art--left {
   inset-inline-start: -16px;
-  inset-block-end: clamp(135px, 26svh, 270px);
-  inline-size: clamp(150px, 28vw, 440px);
+  inset-block-end: clamp(118px, 22svh, 230px);
+  inline-size: clamp(145px, 26vw, 410px);
   animation: cloudDriftLeft 6.5s ease-in-out infinite alternate;
 }
 
 .hero__cloud-art--right {
   inset-inline-end: -16px;
-  inset-block-end: clamp(130px, 25svh, 260px);
-  inline-size: clamp(145px, 26vw, 420px);
+  inset-block-end: clamp(114px, 21svh, 220px);
+  inline-size: clamp(140px, 25vw, 390px);
   animation: cloudDriftRight 7.8s ease-in-out infinite alternate;
 }
 
@@ -589,10 +586,9 @@ a, button {
   overflow: hidden;
   background: #efefef;
   clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 2% 100%);
-  transform-origin: 50% 0%;
-  will-change: transform, clip-path;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  will-change: clip-path;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
 }
 
 .why-slant-sun {
@@ -610,24 +606,12 @@ a, button {
   grid-area: 1 / 1;
   inline-size: clamp(260px, 40vw, 480px);
   block-size: auto;
-  max-block-size: 74%;
+  max-block-size: 76%;
   object-fit: contain;
   margin-inline-start: 8%;
   z-index: 3;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
   transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.why-slant-hills {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  inline-size: 100%;
-  block-size: 30%;
-  object-fit: cover;
-  object-position: center bottom;
-  z-index: 2;
-  pointer-events: none;
 }
 
 /* 3-Step Timeline in normal flow below the split grid */
@@ -703,8 +687,9 @@ a, button {
    SECTION 3 — CHECK YOUR DATE (One Full Screen Panel)
    ========================================================================== */
 .checker-section {
+  min-block-size: 100svh;
   background: var(--bg-black);
-  padding-block: 0 clamp(32px, 4.5vw, 56px);
+  padding-block: 0 clamp(20px, 3vw, 40px);
   overflow: clip;
   display: flex;
   flex-direction: column;
@@ -719,7 +704,7 @@ a, button {
   align-items: start;
   justify-items: center;
   gap: clamp(8px, 3vw, 48px);
-  max-inline-size: 1120px;
+  max-inline-size: 1080px;
   margin-inline: auto;
 }
 
@@ -731,19 +716,19 @@ a, button {
 
 .lantern-item img {
   inline-size: 100%;
-  max-inline-size: clamp(150px, 20vw, 225px);
+  max-inline-size: clamp(125px, 16vw, 185px);
   block-size: auto;
   object-fit: contain;
 }
 
 .checker-content {
   position: relative;
-  z-index: 2;
-  margin-block-start: clamp(-84px, -8vw, -40px);
+  z-index: 3;
+  margin-block-start: clamp(-175px, -15vw, -100px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(14px, 2vw, 22px);
+  gap: clamp(12px, 1.8vw, 20px);
   text-align: center;
 }
 
@@ -1513,7 +1498,7 @@ a, button {
   flex-direction: column;
   align-items: center;
   inline-size: 100%;
-  max-inline-size: clamp(150px, 20vw, 225px);
+  max-inline-size: clamp(125px, 16vw, 185px);
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
   transform: scaleX(1.08) rotateX(6deg) rotateZ(var(--sway, 0deg));

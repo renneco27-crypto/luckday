@@ -57,8 +57,15 @@
       </div>
     </header>
 
-    <!-- Seamless full-width Nano Banana multi-color mountain panorama behind the full-circle dial -->
-    <img class="hero__mountains-img" src="./assets_clean/hero_mountains_full.png" alt="" aria-hidden="true">
+    <!-- Clean, minimal multi-color Chinese mountain waves (50% fewer hills, zero rectangular cutoff) -->
+    <svg class="hero__hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-20,126 C180,58 340,152 540,118 C700,90 820,96 980,126 C1160,160 1310,68 1460,112 L1460,240 L-20,240 Z" fill="#b80806" stroke="#180404" stroke-width="2.5"/>
+      <path d="M-20,154 C210,104 370,186 580,148 C730,120 860,128 1020,158 C1190,190 1320,112 1460,142 L1460,240 L-20,240 Z" fill="#e83d30" stroke="#180404" stroke-width="2"/>
+      <path d="M-20,136 C165,86 320,200 535,162 C695,134 815,136 975,168 C1160,204 1300,96 1460,138 L1460,240 L-20,240 Z" fill="#f59b00" stroke="#180404" stroke-width="2.5"/>
+      <path d="M-20,174 C190,142 360,214 580,188 C740,168 890,172 1060,196 C1220,218 1340,154 1460,176 L1460,240 L-20,240 Z" fill="#ffc118"/>
+      <path d="M-20,240 L-20,182 C110,138 245,212 405,240 Z" fill="#000000"/>
+      <path d="M1460,240 L1460,178 C1330,134 1190,210 1035,240 Z" fill="#000000"/>
+    </svg>
     <img class="hero__cloud-art hero__cloud-art--left" src="./assets_clean/p1_cloud_top_left.png" alt="" aria-hidden="true">
     <img class="hero__cloud-art hero__cloud-art--right" src="./assets_clean/p1_cloud_top_right.png" alt="" aria-hidden="true">
 
@@ -135,7 +142,6 @@
         <div id="why-slant-stage" class="why-slant-stage">
           <div class="why-slant-sun" aria-hidden="true"></div>
           <img id="why-horse-anim" class="why-slant-rider" src="./assets_clean/anim_horse.webp" alt="Animated zodiac rider over golden sun">
-          <img class="why-slant-hills" src="./assets_clean/hero_mountains_full.png" alt="" aria-hidden="true">
         </div>
       </div>
     </div>
@@ -563,16 +569,18 @@
         const sub0Text = tlSub0 ? (tlSub0.dataset.fullText || "Fire Horse begins") : "";
         const sub2Text = tlSub2 ? (tlSub2.dataset.fullText || "Goat begins") : "";
 
-        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-dot-visible"), 80));
-        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line1"), 360));
-        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-dot-visible"), 860));
-        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line2"), 1120));
-        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-dot-visible"), 1620));
-        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-date-visible"), 520));
-        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-date-visible"), 1020));
-        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-date-visible"), 1760));
-        tlTimers.push(setTimeout(() => typeNoCursor(tlSub0, sub0Text, 38), 760));
-        tlTimers.push(setTimeout(() => typeNoCursor(tlSub2, sub2Text, 38), 1980));
+        // Delayed 650ms so you clearly see the full animation after scrolling onto Panel 2
+        const d = 650;
+        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-dot-visible"), d + 80));
+        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line1"), d + 380));
+        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-dot-visible"), d + 900));
+        tlTimers.push(setTimeout(() => tlTrack.classList.add("tl-step-line2"), d + 1180));
+        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-dot-visible"), d + 1700));
+        tlTimers.push(setTimeout(() => tlItems[0] && tlItems[0].classList.add("is-date-visible"), d + 540));
+        tlTimers.push(setTimeout(() => tlItems[1] && tlItems[1].classList.add("is-date-visible"), d + 1060));
+        tlTimers.push(setTimeout(() => tlItems[2] && tlItems[2].classList.add("is-date-visible"), d + 1840));
+        tlTimers.push(setTimeout(() => typeNoCursor(tlSub0, sub0Text, 38), d + 780));
+        tlTimers.push(setTimeout(() => typeNoCursor(tlSub2, sub2Text, 38), d + 2060));
       }
 
       let timelinePlayedOnce = false;
@@ -584,7 +592,7 @@
               playTimeline();
             }
           });
-        }, { threshold: 0.35 });
+        }, { threshold: 0.55 });
         tlObs.observe(tlTrack);
       } else {
         playTimeline();
@@ -967,16 +975,15 @@
       function updateScrollEffects() {
         const vh = window.innerHeight || 800;
 
-        // A) Dial -> Panel 2 slanted white plane invert & spread morph
+        // A) Dial -> Panel 2 slanted white plane: spreads evenly from top-center dial into full slant
         if (whySlantStage) {
           const r = whySlantStage.getBoundingClientRect();
-          // p = 0 when entering from bottom, 1 when settled in view
-          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.72)));
-          const scaleX = 0.52 + 0.48 * p;
-          const scaleY = 0.36 + 0.64 * p;
-          const radTop = Math.round((1 - p) * 180);
-          whySlantStage.style.transform = `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
-          whySlantStage.style.borderRadius = `0 0 ${radTop}px ${radTop}px`;
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.65)));
+          const leftTop = (42 - 20 * p).toFixed(1);
+          const rightTop = (58 + 42 * p).toFixed(1);
+          const leftBot = (42 - 40 * p).toFixed(1);
+          const rightBot = (58 + 42 * p).toFixed(1);
+          whySlantStage.style.clipPath = `polygon(${leftTop}% 0%, ${rightTop}% 0%, ${rightBot}% 100%, ${leftBot}% 100%)`;
         }
 
         // B) Panel 4 ("What is feng shui?") right-to-left glide-in on scroll
